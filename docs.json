@@ -71,7 +71,8 @@
                   "agent/policies-and-groups",
                   "agent/egress-enforcement",
                   "agent/quarantine-and-fleet-ops",
-                  "agent/transparent-proxy"
+                  "agent/transparent-proxy",
+                  "agent/phone-approval"
                 ]
               }
             ]
@@ -291,7 +292,8 @@
                   "en/agent/policies-and-groups",
                   "en/agent/egress-enforcement",
                   "en/agent/quarantine-and-fleet-ops",
-                  "en/agent/transparent-proxy"
+                  "en/agent/transparent-proxy",
+                  "en/agent/phone-approval"
                 ]
               }
             ]
