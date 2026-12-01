@@ -47,11 +47,9 @@
                 ]
               },
               {
-                "group": "Identidad y Acceso (SSO)",
+                "group": "Usuarios y acceso",
                 "pages": [
                   "users/overview",
-                  "iam/google-workspace",
-                  "iam/microsoft-entra-id",
                   "iam/basic-auth"
                 ]
               },
@@ -82,6 +80,13 @@
           {
             "tab": "Integraciones",
             "groups": [
+              {
+                "group": "Identidad y Acceso (SSO)",
+                "pages": [
+                  "iam/google-workspace",
+                  "iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Archivos y colaboración",
                 "pages": [
@@ -270,11 +275,9 @@
                 ]
               },
               {
-                "group": "Identity & Access (SSO)",
+                "group": "Users & Access",
                 "pages": [
                   "en/users/overview",
-                  "en/iam/google-workspace",
-                  "en/iam/microsoft-entra-id",
                   "en/iam/basic-auth"
                 ]
               },
@@ -305,6 +308,13 @@
           {
             "tab": "Integrations",
             "groups": [
+              {
+                "group": "Identity & Access (SSO)",
+                "pages": [
+                  "en/iam/google-workspace",
+                  "en/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Files & Collaboration",
                 "pages": [
@@ -489,11 +499,9 @@
                 ]
               },
               {
-                "group": "身份与访问 (SSO)",
+                "group": "用户与访问",
                 "pages": [
                   "zh/users/overview",
-                  "zh/iam/google-workspace",
-                  "zh/iam/microsoft-entra-id",
                   "zh/iam/basic-auth"
                 ]
               },
@@ -524,6 +532,13 @@
           {
             "tab": "集成",
             "groups": [
+              {
+                "group": "身份与访问 (SSO)",
+                "pages": [
+                  "zh/iam/google-workspace",
+                  "zh/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "文件与协作",
                 "pages": [
@@ -697,11 +712,9 @@
                 ]
               },
               {
-                "group": "Identidade & Acesso (SSO)",
+                "group": "Usuários & Acesso",
                 "pages": [
                   "pt/users/overview",
-                  "pt/iam/google-workspace",
-                  "pt/iam/microsoft-entra-id",
                   "pt/iam/basic-auth"
                 ]
               },
@@ -732,6 +745,13 @@
           {
             "tab": "Integrações",
             "groups": [
+              {
+                "group": "Identidade & Acesso (SSO)",
+                "pages": [
+                  "pt/iam/google-workspace",
+                  "pt/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Arquivos e colaboração",
                 "pages": [
@@ -905,11 +925,9 @@
                 ]
               },
               {
-                "group": "アイデンティティ & アクセス (SSO)",
+                "group": "ユーザーとアクセス",
                 "pages": [
                   "ja/users/overview",
-                  "ja/iam/google-workspace",
-                  "ja/iam/microsoft-entra-id",
                   "ja/iam/basic-auth"
                 ]
               },
@@ -940,6 +958,13 @@
           {
             "tab": "連携",
             "groups": [
+              {
+                "group": "アイデンティティ & アクセス (SSO)",
+                "pages": [
+                  "ja/iam/google-workspace",
+                  "ja/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "ファイルとコラボレーション",
                 "pages": [
@@ -1113,11 +1138,9 @@
                 ]
               },
               {
-                "group": "Identité & Accès (SSO)",
+                "group": "Utilisateurs & Accès",
                 "pages": [
                   "fr/users/overview",
-                  "fr/iam/google-workspace",
-                  "fr/iam/microsoft-entra-id",
                   "fr/iam/basic-auth"
                 ]
               },
@@ -1148,6 +1171,13 @@
           {
             "tab": "Intégrations",
             "groups": [
+              {
+                "group": "Identité & Accès (SSO)",
+                "pages": [
+                  "fr/iam/google-workspace",
+                  "fr/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Fichiers et collaboration",
                 "pages": [
@@ -1321,11 +1351,9 @@
                 ]
               },
               {
-                "group": "Identität & Zugriff (SSO)",
+                "group": "Benutzer & Zugriff",
                 "pages": [
                   "de/users/overview",
-                  "de/iam/google-workspace",
-                  "de/iam/microsoft-entra-id",
                   "de/iam/basic-auth"
                 ]
               },
@@ -1356,6 +1384,13 @@
           {
             "tab": "Integrationen",
             "groups": [
+              {
+                "group": "Identität & Zugriff (SSO)",
+                "pages": [
+                  "de/iam/google-workspace",
+                  "de/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Dateien & Zusammenarbeit",
                 "pages": [
@@ -1529,11 +1564,9 @@
                 ]
               },
               {
-                "group": "식별 및 접근 (SSO)",
+                "group": "사용자 및 접근",
                 "pages": [
                   "ko/users/overview",
-                  "ko/iam/google-workspace",
-                  "ko/iam/microsoft-entra-id",
                   "ko/iam/basic-auth"
                 ]
               },
@@ -1564,6 +1597,13 @@
           {
             "tab": "연동",
             "groups": [
+              {
+                "group": "식별 및 접근 (SSO)",
+                "pages": [
+                  "ko/iam/google-workspace",
+                  "ko/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "파일 및 협업",
                 "pages": [
