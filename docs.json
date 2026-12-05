@@ -54,6 +54,12 @@
                 ]
               },
               {
+                "group": "Facturación",
+                "pages": [
+                  "billing/aws-marketplace"
+                ]
+              },
+              {
                 "group": "AI Discovery (Shadow AI)",
                 "pages": [
                   "discovery/overview",
@@ -279,6 +285,12 @@
                 "pages": [
                   "en/users/overview",
                   "en/iam/basic-auth"
+                ]
+              },
+              {
+                "group": "Billing",
+                "pages": [
+                  "en/billing/aws-marketplace"
                 ]
               },
               {
