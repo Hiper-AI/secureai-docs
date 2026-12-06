@@ -89,7 +89,7 @@ An agent that runs on its own (a pipeline, a scheduled task) still sends the app
 
 ## Your own rules
 
-Each rule matches on surface, action type, category, tool, MCP server, destination host or a pattern over the command, and sets a verdict or adds score. When several match, the strictest wins. A policy holds up to 200 rules, and each pattern up to 200 characters. On save, the server tests each pattern under a time limit and rejects one that could hang.
+Each rule matches on surface, action type, category, tool, MCP server, agent (Claude Code, Cursor…), destination host or a pattern over the command, and sets a verdict or adds score. When several match, the strictest wins. A policy holds up to 200 rules, and each pattern up to 200 characters. On save, the server tests each pattern under a time limit and rejects one that could hang.
 
 A rule set to **Monitor only** records in Decisions what it would have done and stops nothing, while the rest of the policy keeps applying. Use it to try a new rule on real traffic before turning it on. The rule list shows how many times each rule matched in the last 30 days.
 
