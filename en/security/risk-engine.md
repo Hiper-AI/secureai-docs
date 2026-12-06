@@ -33,6 +33,10 @@ The risk engine is **coming soon**. This page describes how it works when it rea
 
 The engine only adds controls. With the engine off (the default), or if the policy cannot be read, each surface decides as it did before.
 
+### Monitor mode
+
+To turn it on without stopping anyone, choose **Monitor only**. The engine decides as usual and records in Decisions what it would have done, marked as monitored, but lets every action through: no phone gets a request and nothing is blocked. Review those decisions, tune the policy, then switch to **Apply**.
+
 ## How it decides
 
 The decision comes from four layers:
@@ -91,7 +95,7 @@ Each rule matches on surface, action type, category, tool, MCP server, destinati
 
 In **Inventory › Risk engine**:
 
-- **Policy**: turn the engine on, the thresholds, the layers, the verdict for each sensitive action, from how many items an action counts as bulk (25 by default), the sequence limits and your own rules.
+- **Policy**: turn the engine on, apply or monitor only, the thresholds, the layers, the verdict for each sensitive action, from how many items an action counts as bulk (25 by default), the sequence limits and your own rules.
 - **Try an action**: runs the policy you are editing on a sample action, with what the session did before, and shows the verdict, the score and the reasons. If the saved policy would decide something else, it shows that too. Nothing is saved or recorded.
 - **Export and import**: the policy as a JSON file, for example to move a policy tested in another environment to production. Importing loads the draft; nothing changes until you save.
 - **Decisions**: every decision other than allow from the last 90 days, with the user, the reasons, the host and whether a person approved or rejected the request. You can download them as CSV.

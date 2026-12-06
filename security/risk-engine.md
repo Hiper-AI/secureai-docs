@@ -33,6 +33,10 @@ El motor de riesgo está **próximamente**. Esta página describe cómo funciona
 
 El motor solo agrega controles. Con el motor apagado (el valor por defecto) o si la política no se puede leer, cada superficie decide como antes.
 
+### Modo observación
+
+Para prenderlo sin frenar a nadie, elija **Solo observar**. El motor decide igual y guarda en Decisiones lo que habría hecho, marcado como observación, pero deja pasar todas las acciones: ningún celular recibe un pedido y nada se bloquea. Revise esas decisiones, ajuste la política y después pase a **Aplicar**.
+
 ## Cómo decide
 
 La decisión sale de cuatro capas:
@@ -91,7 +95,7 @@ Cada regla coincide por superficie, tipo de acción, categoría, herramienta, se
 
 En **Inventario › Motor de riesgo**:
 
-- **Política**: prender el motor, los umbrales, las capas, el veredicto de cada acción sensible, desde cuántos elementos una acción es masiva (25 por defecto), los límites de secuencias y las reglas propias.
+- **Política**: prender el motor, aplicar o solo observar, los umbrales, las capas, el veredicto de cada acción sensible, desde cuántos elementos una acción es masiva (25 por defecto), los límites de secuencias y las reglas propias.
 - **Probar una acción**: corre la política que está editando sobre una acción de ejemplo, con lo que hizo la sesión antes, y muestra el veredicto, el puntaje y los motivos. Si la política guardada decidiría otra cosa, también lo muestra. No guarda ni registra nada.
 - **Exportar e importar**: la política como archivo JSON, por ejemplo para pasar a producción una política probada en otro ambiente. Importar carga el borrador; nada cambia hasta que guarde.
 - **Decisiones**: todas las decisiones distintas de permitir de los últimos 90 días, con el usuario, los motivos, el host y si una persona aprobó o rechazó el pedido. Se pueden bajar a CSV.
