@@ -35,7 +35,7 @@ The engine only adds controls. With the engine off (the default), or if the poli
 
 ### Monitor mode
 
-To turn it on without stopping anyone, choose **Monitor only**. The engine decides as usual and records in Decisions what it would have done, marked as monitored, but lets every action through: no phone gets a request and nothing is blocked. Review those decisions, tune the policy, then switch to **Apply**.
+To turn it on without stopping anyone, choose **Monitor only**. The engine decides as usual and records in Decisions what it would have done, marked as monitored, but lets every action through: no phone gets a request and nothing is blocked. Above **Decisions**, a card sums up how many actions would have asked for approval or been blocked in the last 30 days, by category, and filters the table to those decisions. Review them, tune the policy, then switch to **Apply**.
 
 ## How it decides
 

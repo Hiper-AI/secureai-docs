@@ -35,7 +35,7 @@ El motor solo agrega controles. Con el motor apagado (el valor por defecto) o si
 
 ### Modo observación
 
-Para prenderlo sin frenar a nadie, elija **Solo observar**. El motor decide igual y guarda en Decisiones lo que habría hecho, marcado como observación, pero deja pasar todas las acciones: ningún celular recibe un pedido y nada se bloquea. Revise esas decisiones, ajuste la política y después pase a **Aplicar**.
+Para prenderlo sin frenar a nadie, elija **Solo observar**. El motor decide igual y guarda en Decisiones lo que habría hecho, marcado como observación, pero deja pasar todas las acciones: ningún celular recibe un pedido y nada se bloquea. Arriba de **Decisiones**, una tarjeta resume cuántas acciones habrían pedido aprobación o se habrían bloqueado en los últimos 30 días, por categoría, y filtra la tabla a esas decisiones. Revíselas, ajuste la política y después pase a **Aplicar**.
 
 ## Cómo decide
 
