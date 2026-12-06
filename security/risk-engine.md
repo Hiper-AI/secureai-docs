@@ -1,0 +1,110 @@
+---
+sidebar_position: 4
+title: "Motor de riesgo para acciones de agentes de IA"
+sidebar_label: "Motor de riesgo"
+description: "El motor de riesgo decide si una acción de un agente de IA pasa, queda registrada, espera la aprobación de una persona o se bloquea, con la misma política en el endpoint, la extensión, el gateway MCP y el chat."
+---
+
+# Motor de riesgo para acciones de agentes de IA
+
+Un agente de IA con herramientas puede pagar, borrar recursos de nube, asignar permisos o mandar mails. El motor de riesgo mira cada una de esas acciones antes de que corra y responde una de cuatro cosas:
+
+| Veredicto | Qué pasa |
+|---|---|
+| Permitir | La acción corre. |
+| Registrar | La acción corre y la decisión queda en la auditoría. |
+| Pedir aprobación | La acción espera a que una persona la apruebe. |
+| Bloquear | La acción no corre, y el agente recibe el motivo. |
+
+Usted escribe la política una vez y vale en todas las superficies.
+
+<Warning>
+El motor de riesgo está **próximamente**. Esta página describe cómo funciona cuando llegue al producto.
+</Warning>
+
+## Dónde decide
+
+| Superficie | Qué hace cuando hay que pedir aprobación |
+|---|---|
+| Agente de endpoint ([SecureAI OS Agent](/agent/overview)) | Pide la aprobación en el celular del usuario ([Aprobación desde el celular](/agent/phone-approval)). |
+| Extensión del navegador | Igual, por ejemplo antes de que un agente pague en un sitio. |
+| Gateway MCP | Abre la revisión humana de la consola, aunque el nivel de autonomía del agente no la pida. |
+| Herramientas del chat y conectores | Igual que el gateway. Sin un agente al que mandar la revisión, la llamada no corre. |
+
+El motor solo agrega controles. Con el motor apagado (el valor por defecto) o si la política no se puede leer, cada superficie decide como antes.
+
+## Cómo decide
+
+La decisión sale de cuatro capas:
+
+| Capa | Tipo | Qué mira |
+|---|---|---|
+| Reglas | Determinística | La acción sola: si es una acción sensible, si mueve plata, si es masiva y las reglas de su empresa. |
+| Secuencias | Determinística | Lo que hizo la sesión antes: leyó un secreto y después saca datos, leyó contenido de afuera (un mail, una página) y después borra o manda, demasiadas acciones de un tipo en poco tiempo. |
+| Anomalía | Probabilística | Cuánto se aleja la acción del uso habitual del usuario y, para un agente registrado, de su propia línea base. |
+| Intención | Probabilística | Si la acción encaja con la tarea que se le pidió al agente. Apagada por defecto. |
+
+Cada capa suma puntaje de 0 a 100 y puede imponer un veredicto. Los umbrales por defecto son 25 para registrar, 70 para pedir aprobación y 95 para bloquear. Una capa determinística puede bloquear sola. Una probabilística llega como mucho a pedir aprobación, salvo que usted la habilite para bloquear.
+
+Si una capa determinística falla o tarda de más, la decisión es pedir aprobación. Usted puede cambiarla a bloquear.
+
+### Acciones sensibles
+
+El motor reconoce estas categorías:
+
+| Categoría | Veredicto por defecto |
+|---|---|
+| Pago | Pedir aprobación |
+| Compra | Pedir aprobación |
+| Borrado en la nube | Pedir aprobación |
+| Permisos (IAM) | Pedir aprobación |
+| Lectura de secretos | Pedir aprobación |
+| Envío masivo | Pedir aprobación |
+| Publicación de código | Pedir aprobación |
+| Exportación de datos | Registrar |
+
+El endpoint y la extensión traen la categoría de su propio catálogo. El gateway MCP y el chat solo conocen el nombre de la herramienta, y el motor la deduce de él con un verbo y un objeto de la misma familia: `delete_repository` es borrado en la nube, `get_secret` es lectura de secretos, `rotate_api_key` es permisos. Una herramienta con un nombre que el motor no reconoce queda sin categoría. Para esas, escriba una regla propia por el nombre de la herramienta.
+
+### Secuencias
+
+| Ajuste | Por defecto |
+|---|---|
+| Cuánto recuerda la sesión un secreto o contenido de afuera | 120 minutos |
+| Secreto y después salida de datos | Pedir aprobación |
+| Contenido de afuera, secreto y salida de datos | Pedir aprobación |
+| Ventana de velocidad | 60 segundos |
+| Más escrituras que esto en la ventana pide aprobación | 30 |
+| Más borrados que esto en la ventana pide aprobación | 10 |
+| Más envíos que esto en la ventana pide aprobación | 10 |
+
+Por velocidad, el motor no bloquea salvo que usted fije un límite para bloquear.
+
+### Agentes sin nadie delante
+
+Un agente que corre solo (un pipeline, una tarea programada) igual manda el pedido de aprobación. Usted puede elegir que esos pedidos se bloqueen directamente.
+
+## Reglas propias
+
+Cada regla coincide por superficie, tipo de acción, categoría, herramienta, servidor MCP, host de destino o un patrón sobre el comando, y fija un veredicto o suma puntaje. Si coinciden varias, gana la más estricta. La política admite hasta 200 reglas, y cada patrón hasta 200 caracteres. Al guardar, el servidor prueba cada patrón con tiempo limitado y rechaza el que podría colgarse.
+
+## En la consola
+
+En **Inventario › Motor de riesgo**:
+
+- **Política**: prender el motor, los umbrales, las capas, el veredicto de cada acción sensible, desde cuántos elementos una acción es masiva (25 por defecto), los límites de secuencias y las reglas propias.
+- **Probar una acción**: corre la política que está editando sobre una acción de ejemplo, con lo que hizo la sesión antes, y muestra el veredicto, el puntaje y los motivos. Si la política guardada decidiría otra cosa, también lo muestra. No guarda ni registra nada.
+- **Exportar e importar**: la política como archivo JSON, por ejemplo para pasar a producción una política probada en otro ambiente. Importar carga el borrador; nada cambia hasta que guarde.
+- **Decisiones**: todas las decisiones distintas de permitir de los últimos 90 días, con el usuario, los motivos, el host y si una persona aprobó o rechazó el pedido. Se pueden bajar a CSV.
+- **Pedidos de aprobación**: cuántos pedidos de cada motivo se aprobaron en los últimos 30 días y cuántos quedaron sin respuesta. Un motivo que casi siempre se aprueba agrega fricción sin frenar nada. Con 90 % de aprobaciones sobre 10 pedidos o más, la consola ofrece bajar esa categoría a registrar. Nunca lo ofrece para pagos, compras, borrado en la nube ni permisos.
+
+Ver la política y las decisiones pide acceso de lectura al inventario. Cambiarla pide acceso de administrador y un segundo factor reciente.
+
+## Qué se guarda
+
+Cada decisión distinta de permitir queda 90 días con los códigos de los motivos, sus medidas (cantidades, minutos, un host), la superficie, el puntaje y la respuesta de la persona. Pedir aprobación y bloquear también quedan en los registros de actividad. El motor nunca guarda el comando, el destino completo ni los argumentos de la llamada: de una URL guarda solo el host, y de la acción, un hash que no sale por la API ni en el CSV.
+
+## Límites
+
+- En el gateway MCP y el chat, la categoría sale del nombre de la herramienta. El motor la deduce de forma conservadora: ante la duda, no pone categoría. Las reglas propias cubren lo que el nombre no dice.
+- Las capas probabilísticas no reemplazan a las reglas. Por defecto solo piden aprobación.
+- El motor decide sobre lo que las superficies le muestran. Un agente que llama a una API directamente, sin pasar por el endpoint, la extensión, el gateway o el chat, queda fuera de su alcance.

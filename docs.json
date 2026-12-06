@@ -33,7 +33,8 @@
                   "security/smltp",
                   "threat-defense/overview",
                   "data-protection/overview",
-                  "security/immutable-logs"
+                  "security/immutable-logs",
+                  "security/risk-engine"
                 ]
               },
               {
@@ -258,7 +259,8 @@
                   "en/security/smltp",
                   "en/threat-defense/overview",
                   "en/data-protection/overview",
-                  "en/security/immutable-logs"
+                  "en/security/immutable-logs",
+                  "en/security/risk-engine"
                 ]
               },
               {
