@@ -91,7 +91,9 @@ Un agente que corre solo (un pipeline, una tarea programada) igual manda el pedi
 
 Cada regla coincide por superficie, tipo de acción, categoría, herramienta, servidor MCP, agente (Claude Code, Cursor…), host de destino o un patrón sobre el comando, y fija un veredicto o suma puntaje. Si coinciden varias, gana la más estricta. La política admite hasta 200 reglas, y cada patrón hasta 200 caracteres. Al guardar, el servidor prueba cada patrón con tiempo limitado y rechaza el que podría colgarse.
 
-Una regla en **Solo observar** registra en Decisiones lo que habría hecho y no frena nada, mientras el resto de la política sigue aplicando. Sirve para probar una regla nueva con tráfico real antes de prenderla. La lista de reglas muestra cuántas veces coincidió cada una en los últimos 30 días.
+La regla por agente compara contra el nombre que informa la superficie: `claude_code`, `cursor` o `codex` en el endpoint, `agent:<id>` en el gateway, `agent:<id>` o `chat` en el chat. Puede ser exacto o un prefijo que termina en `*`, de hasta 64 caracteres, y `claude-code` y `claude_code` cuentan igual. Ese nombre lo informa la superficie y no prueba la identidad del agente: úselo para acotar una regla que frena, nunca para eximir a un agente.
+
+Una regla en **Solo observar** registra en Decisiones lo que habría hecho y no frena nada, mientras el resto de la política sigue aplicando. Sirve para probar una regla nueva con tráfico real antes de prenderla. El agente y el celular no ven los motivos de esa regla. La lista de reglas muestra cuántas veces coincidió cada una en los últimos 30 días.
 
 ## En la consola
 
