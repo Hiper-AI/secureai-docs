@@ -91,6 +91,8 @@ Un agente que corre solo (un pipeline, una tarea programada) igual manda el pedi
 
 Cada regla coincide por superficie, tipo de acción, categoría, herramienta, servidor MCP, host de destino o un patrón sobre el comando, y fija un veredicto o suma puntaje. Si coinciden varias, gana la más estricta. La política admite hasta 200 reglas, y cada patrón hasta 200 caracteres. Al guardar, el servidor prueba cada patrón con tiempo limitado y rechaza el que podría colgarse.
 
+Una regla en **Solo observar** registra en Decisiones lo que habría hecho y no frena nada, mientras el resto de la política sigue aplicando. Sirve para probar una regla nueva con tráfico real antes de prenderla.
+
 ## En la consola
 
 En **Inventario › Motor de riesgo**:
