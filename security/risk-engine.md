@@ -85,7 +85,21 @@ Por velocidad, el motor no bloquea salvo que usted fije un límite para bloquear
 
 ### Agentes sin nadie delante
 
-Un agente que corre solo (un pipeline, una tarea programada) igual manda el pedido de aprobación. Usted puede elegir que esos pedidos se bloqueen directamente.
+Un agente que corre solo (un pipeline, una tarea programada) no tiene a nadie mirando la pantalla. Quien lo lanzó tampoco puede aprobar sus acciones: sería aprobarse a sí mismo.
+
+Usted elige a quién le llega el pedido de esos agentes: un usuario, un grupo de guardia de su directorio o el dueño del equipo. Lo fija para toda la organización, para un grupo de equipos o para un equipo. Si no elige a nadie, el motor niega la acción. Quien lanzó la corrida y los usuarios vinculados a ese equipo no pueden aprobarla.
+
+Cada corrida tiene un presupuesto de aprobaciones en una ventana de 240 minutos:
+
+| Tope por corrida | Por defecto |
+|---|---|
+| Acciones aprobadas | 5 |
+| Destinos distintos | 3 |
+| Escrituras | 3 |
+
+Pasado un tope, el motor niega el resto de la corrida. Un rechazo también la corta. Cada aprobación vale para una sola acción: no deja un permiso de 15 minutos y el motor no aprende de ella.
+
+El agente de endpoint declara que la corrida es desatendida. Una versión anterior del agente no lo declara, y el motor trata sus corridas como atendidas.
 
 ## Reglas propias
 
@@ -116,3 +130,11 @@ Cada decisión distinta de permitir queda 90 días con los códigos de los motiv
 - En el gateway MCP y el chat, la categoría sale del nombre de la herramienta. El motor la deduce de forma conservadora: ante la duda, no pone categoría. Las reglas propias cubren lo que el nombre no dice.
 - Las capas probabilísticas no reemplazan a las reglas. Por defecto solo piden aprobación.
 - El motor decide sobre lo que las superficies le muestran. Un agente que llama a una API directamente, sin pasar por el endpoint, la extensión, el gateway o el chat, queda fuera de su alcance.
+- Un token en el disco o en una variable de entorno saltea el gateway MCP. El agente que lo lee llama al servicio sin pasar por SecureAI. Las [credenciales de nube cortas](/security/cloud-credentials) cubren ese caso para AWS, Google Cloud y Azure, cuando usted saca las credenciales viejas del equipo.
+- Un administrador local puede apagar el agente de endpoint. Desde ese momento el motor no ve las acciones de ese equipo.
+- Que una corrida es desatendida lo declara el agente de endpoint. El motor no lo comprueba por otro medio.
+
+## Relacionado
+
+- [Credenciales de nube cortas](/security/cloud-credentials)
+- [Recibos verificables de aprobaciones](/security/approval-receipts)

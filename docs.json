@@ -34,7 +34,9 @@
                   "threat-defense/overview",
                   "data-protection/overview",
                   "security/immutable-logs",
-                  "security/risk-engine"
+                  "security/risk-engine",
+                  "security/cloud-credentials",
+                  "security/approval-receipts"
                 ]
               },
               {
@@ -260,7 +262,9 @@
                   "en/threat-defense/overview",
                   "en/data-protection/overview",
                   "en/security/immutable-logs",
-                  "en/security/risk-engine"
+                  "en/security/risk-engine",
+                  "en/security/cloud-credentials",
+                  "en/security/approval-receipts"
                 ]
               },
               {

@@ -85,7 +85,21 @@ The engine does not block on velocity unless you set a limit to block.
 
 ### Agents with nobody in front
 
-An agent that runs on its own (a pipeline, a scheduled task) still sends the approval request. You can choose to block those requests instead.
+An agent that runs on its own (a pipeline, a scheduled task) has nobody watching the screen. The person who launched it cannot approve its actions either: that would be approving their own request.
+
+You choose who receives the requests from those agents: a user, an on-call group from your directory or the device owner. You set it for the whole organization, for a device group or for one device. If you choose nobody, the engine denies the action. The person who launched the run and the users linked to that device cannot approve it.
+
+Each run has an approval budget over a 240-minute window:
+
+| Limit per run | Default |
+|---|---|
+| Approved actions | 5 |
+| Distinct destinations | 3 |
+| Writes | 3 |
+
+Past a limit, the engine denies the rest of the run. A rejection also ends it. Each approval covers one action: it leaves no 15-minute grant and the engine does not learn from it.
+
+The endpoint agent declares that a run is unattended. An earlier agent version does not declare it, and the engine treats its runs as attended.
 
 ## Your own rules
 
@@ -116,3 +130,11 @@ Each decision other than allow is kept for 90 days with the reason codes, their 
 - On the MCP gateway and in the chat, the category comes from the tool's name. The engine infers it conservatively: when in doubt, it sets no category. Your own rules cover what the name does not say.
 - The probabilistic layers do not replace the rules. By default they only ask for approval.
 - The engine decides on what the surfaces show it. An agent that calls an API directly, without going through the endpoint, the extension, the gateway or the chat, is out of its reach.
+- A token on disk or in an environment variable bypasses the MCP gateway. The agent that reads it calls the service without going through SecureAI. [Short-lived cloud credentials](/en/security/cloud-credentials) cover that case for AWS, Google Cloud and Azure, once you remove the old credentials from the device.
+- A local administrator can turn off the endpoint agent. From then on the engine does not see that device's actions.
+- The endpoint agent declares that a run is unattended. The engine has no other way to check it.
+
+## Related
+
+- [Short-lived cloud credentials](/en/security/cloud-credentials)
+- [Verifiable approval receipts](/en/security/approval-receipts)
