@@ -60,7 +60,8 @@
                   "discovery/cloud-sensors",
                   "discovery/network-sources",
                   "discovery/nhi-inventory",
-                  "discovery/agent-registry"
+                  "discovery/agent-registry",
+                  "discovery/oauth-apps"
                 ]
               },
               {
@@ -288,7 +289,8 @@
                   "en/discovery/cloud-sensors",
                   "en/discovery/network-sources",
                   "en/discovery/nhi-inventory",
-                  "en/discovery/agent-registry"
+                  "en/discovery/agent-registry",
+                  "en/discovery/oauth-apps"
                 ]
               },
               {
