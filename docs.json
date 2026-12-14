@@ -233,7 +233,9 @@
               {
                 "group": "Novedades",
                 "pages": [
-                  "changelog"
+                  "changelog/secureai",
+                  "changelog/agentos",
+                  "changelog/extension"
                 ]
               }
             ]
@@ -472,7 +474,9 @@
               {
                 "group": "Changelog",
                 "pages": [
-                  "en/changelog"
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -696,7 +700,9 @@
               {
                 "group": "更新日志",
                 "pages": [
-                  "en/changelog"
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -920,7 +926,9 @@
               {
                 "group": "Novidades",
                 "pages": [
-                  "en/changelog"
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -1144,7 +1152,9 @@
               {
                 "group": "変更履歴",
                 "pages": [
-                  "en/changelog"
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -1368,7 +1378,9 @@
               {
                 "group": "Nouveautés",
                 "pages": [
-                  "en/changelog"
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -1592,7 +1604,9 @@
               {
                 "group": "Änderungen",
                 "pages": [
-                  "en/changelog"
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -1816,7 +1830,9 @@
               {
                 "group": "변경 내역",
                 "pages": [
-                  "en/changelog"
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]

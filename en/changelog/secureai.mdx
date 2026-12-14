@@ -1,15 +1,15 @@
 ---
-title: "Changelog"
-description: "What changed in each version of the SecureAI platform, the endpoint agent and the browser extension."
-sidebar_label: "Changelog"
+title: "SecureAI"
+description: "SecureAI platform: console, chat, gateway, data protection and SMLTP evidence."
+sidebar_label: "SecureAI"
 rss: true
 ---
 
-Each product has its own version. The platform uses its release date (`vYY.MM.DD`); the endpoint agent and the extension use their own numbers. Each entry lists what shipped since that product's previous version.
+The platform uses its release date as the version (`vYY.MM.DD`).
 
-<Update label="December 14, 2026" description="SecureAI platform v26.12.14" tags={["Platform"]}>
+<Update label="v26.12.14" description="December 14, 2026">
 
-## SecureAI platform v26.12.14
+## SecureAI v26.12.14
 
 Changes since v26.12.01. This version adds per-app AI settings, data rules you build and test from the console, protection for coding agents, a console for each role and the risk engine in beta.
 
@@ -74,68 +74,8 @@ Changes since v26.12.01. This version adds per-app AI settings, data rules you b
 - Admin console: the bell keeps its alerts, false "unsaved" notices are gone, a non-human identity's expiry can be edited and an average with no data no longer shows 0.
 - The gateway accepts Gemini tool calls on Vertex.
 
-### Removed
-- The AES-256-GCM envelope for SMLTP packages. No component produced or read it.
 
 ### Security
-Security improvements in chat, the data protection engine, MCP server governance, the SMLTP gateway and encryption. For questions, write to us through the [Trust Center](https://hiperai.com/trust).
-
-</Update>
-
-<Update label="December 14, 2026" description="Endpoint agent 1.3.12 (Windows)" tags={["Agent"]}>
-
-## Endpoint agent 1.3.12
-
-For Windows. See [Installation](/en/agent/installation).
-
-### New
-- Blocking and warning for third-party AI extensions.
-- Rules in "Warn" mode show a Windows notification.
-- Optional inspection of what gets uploaded to desktop AI apps: Office documents, PDF, OpenDocument (`.odt`, `.ods`, `.odp`), archives, images with local OCR, drag and drop, the open dialog and the clipboard.
-- Optional controls for coding agents: inspection of tool arguments and of files mentioned with `@` in Copilot CLI and Gemini CLI, and detection of data split across several calls.
-- Remote MCP servers (Streamable HTTP) go through the agent's MCP proxy.
-- Risk engine: the agent checks the policy before a risky action and asks for approval on the phone when needed.
-- Network filters for blocked AI providers.
-- Managed browser policies: DevTools, approved extensions and forced install of the SecureAI extension in Edge (from Edge Add-ons) and Firefox.
-- Blocked AI sites get closed, and a justification can be required before opening a site.
-- The tenant's data rules apply on the device even when nobody is signed in.
-
-### Improved
-- A click on "send" is evaluated without waiting for the user to stop typing.
-- The Claude Code hook responds faster on a busy PC.
-- The agent covers the same AI domains as the extension.
-
-### Fixed
-- A violation in monitor mode is reported once and then hourly, instead of repeating.
-- The MCP proxy closes the server when the client disconnects.
-- Automatic updates download the fallback only once.
-
-### Security
-- Updated dependencies: `cargo audit` goes from 20 advisories to 0.
-
-</Update>
-
-<Update label="December 14, 2026" description="Browser extension 1.0.35" tags={["Extension"]}>
-
-## Browser extension 1.0.35
-
-For Chrome, Edge and Firefox.
-
-### New
-- Firefox version.
-- "Hide the data and send" in warnings (optional).
-- Microsoft Purview labels on attachments and classification markers in text.
-- Inspection of the prompt carried in the URL on Copilot, ChatGPT, Perplexity, Grok, claude.ai and Le Chat, and of Gemini requests from Gmail.
-- Detection of data split across sends and of encoded data.
-- Notices in the user's language.
-
-### Improved
-- Policies apply without reloading the tab, and after an update the extension reloads in open tabs.
-- Recognizes recent changes in Gemini, NotebookLM, ChatGPT and claude.ai.
-
-### Fixed
-- Warns when the session expires.
-- The notice lists each data item once.
-- Events are no longer lost to network delays.
+Includes security improvements. For questions, write to us through the [Trust Center](https://hiperai.com/trust).
 
 </Update>

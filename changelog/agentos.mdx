@@ -1,0 +1,38 @@
+---
+title: "AgentOS"
+description: "AgentOS, el agente de endpoint de SecureAI para Windows."
+sidebar_label: "AgentOS"
+rss: true
+---
+
+<Update label="1.3.12" description="14 de diciembre de 2026">
+
+## AgentOS 1.3.12
+
+Para Windows. Ver [Instalación](/agent/installation).
+
+### Nuevo
+- Bloqueo y aviso de extensiones de IA de terceros.
+- Las reglas en modo "Avisar" muestran una notificación de Windows.
+- Revisión opcional de lo que se sube a apps de IA de escritorio: documentos de Office, PDF, OpenDocument (`.odt`, `.ods`, `.odp`), archivos comprimidos, imágenes con OCR local, arrastrar y soltar, el diálogo de abrir y el portapapeles.
+- Controles opcionales para agentes de código: revisión de los argumentos de las herramientas y de los archivos que se mencionan con `@` en Copilot CLI y Gemini CLI, y detección de un dato partido en varias llamadas.
+- Los servidores MCP remotos (Streamable HTTP) pasan por el proxy MCP del agente.
+- Motor de riesgo: el agente consulta la política antes de una acción de riesgo y pide la aprobación en el celular cuando corresponde.
+- Filtros de red para proveedores de IA bloqueados.
+- Políticas de navegador administradas: DevTools, extensiones aprobadas e instalación forzada de la extensión de SecureAI en Edge (desde Edge Add-ons) y Firefox.
+- Los sitios de IA bloqueados se cierran, y se puede pedir una justificación antes de abrir un sitio.
+- Las reglas de datos del tenant se aplican en el equipo aunque nadie haya iniciado sesión.
+
+### Mejorado
+- El clic en "enviar" se evalúa sin esperar a que el usuario deje de tipear.
+- El hook de Claude Code responde más rápido con la PC cargada.
+- El agente cubre los mismos dominios de IA que la extensión.
+
+### Arreglado
+- Una violación en modo monitor se reporta una vez y después cada hora, en lugar de repetirse.
+- El proxy MCP cierra el servidor cuando el cliente se desconecta.
+
+### Seguridad
+Incluye mejoras de seguridad.
+
+</Update>

@@ -1,15 +1,15 @@
 ---
-title: "Novedades"
-description: "Qué cambió en cada versión de la plataforma SecureAI, el agente de endpoint y la extensión de navegador."
-sidebar_label: "Novedades"
+title: "SecureAI"
+description: "Plataforma SecureAI: consola, chat, gateway, protección de datos y evidencia SMLTP."
+sidebar_label: "SecureAI"
 rss: true
 ---
 
-Cada producto lleva su propia versión. La plataforma usa la fecha de publicación (`vAA.MM.DD`); el agente de endpoint y la extensión, un número propio. Cada entrada lista lo que entró desde la versión anterior de ese producto.
+La plataforma usa la fecha de publicación como versión (`vAA.MM.DD`).
 
-<Update label="14 de diciembre de 2026" description="Plataforma SecureAI v26.12.14" tags={["Plataforma"]}>
+<Update label="v26.12.14" description="14 de diciembre de 2026">
 
-## Plataforma SecureAI v26.12.14
+## SecureAI v26.12.14
 
 Cambios desde v26.12.01. Esta versión suma ajustes por app de IA, reglas de datos que se arman y prueban desde la consola, protección para agentes de código, una consola por rol y el motor de riesgo en beta.
 
@@ -74,68 +74,8 @@ Cambios desde v26.12.01. Esta versión suma ajustes por app de IA, reglas de dat
 - Consola de administración: la campana conserva las alertas, no aparecen avisos falsos de "sin guardar", el vencimiento de una identidad no humana se puede editar y un promedio sin datos ya no muestra 0.
 - El gateway acepta las llamadas a herramientas de Gemini en Vertex.
 
-### Quitado
-- El sobre AES-256-GCM de los paquetes SMLTP. Ningún componente lo generaba ni lo leía.
 
 ### Seguridad
-Mejoras de seguridad en el chat, el motor de protección de datos, el gobierno de servidores MCP, el gateway SMLTP y el cifrado. Para consultas, escribanos desde el [Trust Center](https://hiperai.com/trust).
-
-</Update>
-
-<Update label="14 de diciembre de 2026" description="Agente de endpoint 1.3.12 (Windows)" tags={["Agente"]}>
-
-## Agente de endpoint 1.3.12
-
-Para Windows. Ver [Instalación](/agent/installation).
-
-### Nuevo
-- Bloqueo y aviso de extensiones de IA de terceros.
-- Las reglas en modo "Avisar" muestran una notificación de Windows.
-- Revisión opcional de lo que se sube a apps de IA de escritorio: documentos de Office, PDF, OpenDocument (`.odt`, `.ods`, `.odp`), archivos comprimidos, imágenes con OCR local, arrastrar y soltar, el diálogo de abrir y el portapapeles.
-- Controles opcionales para agentes de código: revisión de los argumentos de las herramientas y de los archivos que se mencionan con `@` en Copilot CLI y Gemini CLI, y detección de un dato partido en varias llamadas.
-- Los servidores MCP remotos (Streamable HTTP) pasan por el proxy MCP del agente.
-- Motor de riesgo: el agente consulta la política antes de una acción de riesgo y pide la aprobación en el celular cuando corresponde.
-- Filtros de red para proveedores de IA bloqueados.
-- Políticas de navegador administradas: DevTools, extensiones aprobadas e instalación forzada de la extensión de SecureAI en Edge (desde Edge Add-ons) y Firefox.
-- Los sitios de IA bloqueados se cierran, y se puede pedir una justificación antes de abrir un sitio.
-- Las reglas de datos del tenant se aplican en el equipo aunque nadie haya iniciado sesión.
-
-### Mejorado
-- El clic en "enviar" se evalúa sin esperar a que el usuario deje de tipear.
-- El hook de Claude Code responde más rápido con la PC cargada.
-- El agente cubre los mismos dominios de IA que la extensión.
-
-### Arreglado
-- Una violación en modo monitor se reporta una vez y después cada hora, en lugar de repetirse.
-- El proxy MCP cierra el servidor cuando el cliente se desconecta.
-- Las actualizaciones automáticas bajan el respaldo una sola vez.
-
-### Seguridad
-- Dependencias actualizadas: `cargo audit` pasa de 20 avisos a 0.
-
-</Update>
-
-<Update label="14 de diciembre de 2026" description="Extensión de navegador 1.0.35" tags={["Extensión"]}>
-
-## Extensión de navegador 1.0.35
-
-Para Chrome, Edge y Firefox.
-
-### Nuevo
-- Versión para Firefox.
-- "Ocultar el dato y enviar" en las advertencias (opcional).
-- Etiquetas de Microsoft Purview en adjuntos y marcadores de clasificación en el texto.
-- Revisión del prompt que viaja en la URL en Copilot, ChatGPT, Perplexity, Grok, claude.ai y Le Chat, y en los pedidos a Gemini desde Gmail.
-- Detección de datos partidos entre envíos y de datos codificados.
-- Avisos en el idioma del usuario.
-
-### Mejorado
-- Las políticas se aplican sin recargar la pestaña, y al actualizarse la extensión vuelve a cargarse en las pestañas abiertas.
-- Reconoce los cambios recientes de Gemini, NotebookLM, ChatGPT y claude.ai.
-
-### Arreglado
-- Avisa cuando vence la sesión.
-- El aviso lista cada dato una sola vez.
-- No se pierden eventos por demoras de red.
+Incluye mejoras de seguridad. Para consultas, escríbanos desde el [Trust Center](https://hiperai.com/trust).
 
 </Update>
