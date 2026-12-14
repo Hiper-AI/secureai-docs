@@ -34,6 +34,9 @@
                   "threat-defense/overview",
                   "data-protection/overview",
                   "security/immutable-logs",
+                  "security/risk-engine",
+                  "security/cloud-credentials",
+                  "security/approval-receipts",
                   "security/audit-integrity",
                   "security/public-transparency"
                 ]
@@ -226,6 +229,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "changelog/secureai",
+                  "changelog/agentos",
+                  "changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -262,6 +278,9 @@
                   "en/threat-defense/overview",
                   "en/data-protection/overview",
                   "en/security/immutable-logs",
+                  "en/security/risk-engine",
+                  "en/security/cloud-credentials",
+                  "en/security/approval-receipts",
                   "en/security/audit-integrity",
                   "en/security/public-transparency"
                 ]
@@ -451,6 +470,19 @@
                   "en/api/billing-modes/licenses-availability",
                   "en/api/webhooks/overview",
                   "en/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -667,6 +699,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -877,6 +922,19 @@
                   "pt/api/billing-modes/licenses-availability",
                   "pt/api/webhooks/overview",
                   "pt/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -1093,6 +1151,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1303,6 +1374,19 @@
                   "fr/api/billing-modes/licenses-availability",
                   "fr/api/webhooks/overview",
                   "fr/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -1519,6 +1603,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1729,6 +1826,19 @@
                   "ko/api/billing-modes/licenses-availability",
                   "ko/api/webhooks/overview",
                   "ko/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
