@@ -93,7 +93,8 @@
                 "group": "Identidad y Acceso (SSO)",
                 "pages": [
                   "iam/google-workspace",
-                  "iam/microsoft-entra-id"
+                  "iam/microsoft-entra-id",
+                  "iam/microsoft-entra-id-saml"
                 ]
               },
               {
@@ -343,7 +344,8 @@
                 "group": "Identity & Access (SSO)",
                 "pages": [
                   "en/iam/google-workspace",
-                  "en/iam/microsoft-entra-id"
+                  "en/iam/microsoft-entra-id",
+                  "en/iam/microsoft-entra-id-saml"
                 ]
               },
               {
