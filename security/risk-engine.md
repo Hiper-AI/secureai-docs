@@ -18,9 +18,9 @@ Un agente de IA con herramientas puede pagar, borrar recursos de nube, asignar p
 
 Usted escribe la política una vez y vale en todas las superficies.
 
-<Warning>
-El motor de riesgo está **próximamente**. Esta página describe cómo funciona cuando llegue al producto.
-</Warning>
+<Note>
+El motor de riesgo está en **beta** desde la versión v26.12.14. Se activa en **Seguridad › Protecciones** y arranca en **Solo observar**: registra lo que decidiría sin frenar ninguna acción hasta que usted cambie el modo.
+</Note>
 
 ## Dónde decide
 

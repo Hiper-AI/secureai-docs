@@ -18,9 +18,9 @@ An AI agent with tools can pay, delete cloud resources, grant permissions or sen
 
 You write the policy once and it applies on every surface.
 
-<Warning>
-The risk engine is **coming soon**. This page describes how it works when it reaches the product.
-</Warning>
+<Note>
+The risk engine is in **beta** since version v26.12.14. Turn it on in **Security › Protections**; it starts in **Monitor only**, logging what it would decide without stopping any action until you change the mode.
+</Note>
 
 ## Where it decides
 

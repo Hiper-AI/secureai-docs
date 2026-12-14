@@ -226,6 +226,17 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Novedades",
+            "groups": [
+              {
+                "group": "Novedades",
+                "pages": [
+                  "changelog"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -454,6 +465,17 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -664,6 +686,17 @@
                   "zh/api/billing-modes/licenses-availability",
                   "zh/api/webhooks/overview",
                   "zh/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "更新日志",
+            "groups": [
+              {
+                "group": "更新日志",
+                "pages": [
+                  "en/changelog"
                 ]
               }
             ]
@@ -880,6 +913,17 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Novidades",
+            "groups": [
+              {
+                "group": "Novidades",
+                "pages": [
+                  "en/changelog"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1090,6 +1134,17 @@
                   "ja/api/billing-modes/licenses-availability",
                   "ja/api/webhooks/overview",
                   "ja/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "変更履歴",
+            "groups": [
+              {
+                "group": "変更履歴",
+                "pages": [
+                  "en/changelog"
                 ]
               }
             ]
@@ -1306,6 +1361,17 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Nouveautés",
+            "groups": [
+              {
+                "group": "Nouveautés",
+                "pages": [
+                  "en/changelog"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1519,6 +1585,17 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Änderungen",
+            "groups": [
+              {
+                "group": "Änderungen",
+                "pages": [
+                  "en/changelog"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1729,6 +1806,17 @@
                   "ko/api/billing-modes/licenses-availability",
                   "ko/api/webhooks/overview",
                   "ko/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "변경 내역",
+            "groups": [
+              {
+                "group": "변경 내역",
+                "pages": [
+                  "en/changelog"
                 ]
               }
             ]
