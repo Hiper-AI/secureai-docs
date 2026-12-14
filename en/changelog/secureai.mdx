@@ -1,0 +1,81 @@
+---
+title: "SecureAI"
+description: "SecureAI platform: console, chat, gateway, data protection and SMLTP evidence."
+sidebar_label: "SecureAI"
+rss: true
+---
+
+The platform uses its release date as the version (`vYY.MM.DD`).
+
+<Update label="v26.12.14" description="December 14, 2026">
+
+## SecureAI v26.12.14
+
+Changes since v26.12.01. This version adds per-app AI settings, data rules you build and test from the console, protection for coding agents, a console for each role and the risk engine in beta.
+
+### New
+
+**AI app governance**
+- Per-app settings for Claude, ChatGPT, Gemini and DeepSeek: training on company data, attachments, connectors, memory, temporary chat, web search and Agent mode.
+- A list of the company's Claude organizations and of the ChatGPT workspaces that are corporate.
+- Extension controls (attach, paste, dictation, training and agents) for the whole tenant or per group. When two rules conflict, the stricter one wins.
+- OAuth and SSO apps employees authorized in Entra, Google Workspace and Okta, with revocation from the console.
+- AI committee decisions (approve or block a tool) reach the extension and the agent.
+- Discovery of Copilot Studio, Agentforce and ServiceNow agents.
+
+**Risk engine (beta)**
+- Decides whether an AI agent's action runs, gets logged, waits for a person's approval or is blocked. Turn it on in **Security › Protections**; it starts in **Monitor only** and stops nothing until you change the mode. See [Risk engine](/en/security/risk-engine).
+
+**Data protection**
+- Expression builder for data rules, with new conditions: data destination (company AI, approved, unapproved or personal account), content topic and level, a minimum record count to catch dumps, and user groups.
+- **Test rule** against a text or a batch, and **Create with ML**, which walks you through to activation. Each rule shows whether it is running and on which channel.
+- Recommended packs based on the company profile (countries, industry, size). They start in log mode and update on their own. The console shows which sensitive data flows with no rule covering it.
+- Allow a single value from a false positive in the War Room.
+- Per-person data risk in Analytics, from 0 to 100, with its main reason.
+- New detectors: 12 secret types, identity documents, financial and health data, ITIN, CUIT with spaces or dots, ISO 6346 container numbers and labeled passwords.
+
+**Coding agents**
+- With Claude Code, Codex CLI and Gemini CLI, SecureAI swaps sensitive data for tokens before it reaches the model and restores it in the response.
+
+**Console by role**
+- CISO, finance, analyst, infrastructure, compliance, support and red team each get a Home with their tasks for the day. The role changes the view; permissions stay the same.
+
+**Gateway**
+- Native proxy for Gemini CLI and the Google SDKs, with data inspection on images, PDF and audio.
+- Direct gateway traffic (SDKs, your own apps, coding agents and the self-hosted gateway) goes through Prompt Shield and your data policies.
+- Daily spend cap in dollars per team, from Security rules.
+- MCP server credentials stay stored in SecureAI, and the agent requests cloud credentials that last minutes.
+
+**Incident response**
+- Response playbooks, with their runs visible in the incident.
+- Jira and ServiceNow tickets configurable per tenant. The "notify" action uses the tenant's channels, Teams included.
+
+**SMLTP evidence**
+- Find a receipt by any identifier, see its timeline and export the case package.
+- Receipt packages that verify offline, passport v2 for agents, models, gateways and endpoints, and per-gateway keys.
+
+**Integrations**
+- Azure AI Foundry accepts an API key, in addition to a service principal.
+- Embeddings in your own Pinecone, Vertex AI or Bedrock.
+- The AI site catalog adds Manus, Genspark, ERNIE Bot and T3 Chat.
+
+### Improved
+- The remote MCP allowlist starts with the official hosts of 18 providers.
+- The data protection console shows readable names in Spanish, English and Portuguese, and notices name the data type.
+- Data rules apply on every channel, including the model's response in chat.
+- Better detection of Latin American formats without dots and of long texts, with fewer false positives on common text.
+- The "Warn" action reaches the browser as a notice.
+- Activity Logs search is literal.
+- Word add-in: renews the SSO session on its own.
+
+### Fixed
+- Chat: messages typed as a response finishes are no longer lost, likes and dislikes are saved, deleting a chat deletes its attachments and a rejected send gives back the draft.
+- Excel and PowerPoint attachments are read with their own reader.
+- Admin console: the bell keeps its alerts, false "unsaved" notices are gone, a non-human identity's expiry can be edited and an average with no data no longer shows 0.
+- The gateway accepts Gemini tool calls on Vertex.
+
+
+### Security
+Includes security improvements. For questions, write to us through the [Trust Center](https://hiperai.com/trust).
+
+</Update>

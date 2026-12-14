@@ -1,0 +1,81 @@
+---
+title: "SecureAI"
+description: "Plataforma SecureAI: consola, chat, gateway, protección de datos y evidencia SMLTP."
+sidebar_label: "SecureAI"
+rss: true
+---
+
+La plataforma usa la fecha de publicación como versión (`vAA.MM.DD`).
+
+<Update label="v26.12.14" description="14 de diciembre de 2026">
+
+## SecureAI v26.12.14
+
+Cambios desde v26.12.01. Esta versión suma ajustes por app de IA, reglas de datos que se arman y prueban desde la consola, protección para agentes de código, una consola por rol y el motor de riesgo en beta.
+
+### Nuevo
+
+**Gobierno de apps de IA**
+- Ajustes propios para Claude, ChatGPT, Gemini y DeepSeek: entrenamiento con los datos de la empresa, adjuntos, conectores, memoria, chat temporal, búsqueda web y modo Tarea.
+- Lista de las organizaciones de Claude de la empresa y de los workspaces de ChatGPT que son corporativos.
+- Controles de la extensión (adjuntar, pegar, dictado, entrenamiento y agentes) para todo el tenant o por grupo. Si dos reglas chocan, gana la más estricta.
+- Apps OAuth y SSO autorizadas por los empleados en Entra, Google Workspace y Okta, con revocación desde la consola.
+- Las decisiones del comité de IA (aprobar o bloquear una herramienta) llegan a la extensión y al agente.
+- Descubrimiento de los agentes de Copilot Studio, Agentforce y ServiceNow.
+
+**Motor de riesgo (beta)**
+- Decide si una acción de un agente de IA corre, queda registrada, espera la aprobación de una persona o se bloquea. Se activa en **Seguridad › Protecciones** y arranca en **Solo observar**, sin frenar nada hasta que se cambie el modo. Ver [Motor de riesgo](/security/risk-engine).
+
+**Protección de datos**
+- Constructor de expresiones para las reglas de datos, con condiciones nuevas: destino del dato (IA de la empresa, aprobada, no aprobada o cuenta personal), tema y nivel del contenido, cantidad mínima de registros para detectar volcados y grupos de usuarios.
+- **Probar regla** con un texto o un lote, y **Crear con ML**, que guía hasta activar la regla. Cada regla muestra si está corriendo y en qué canal.
+- Packs recomendados según el perfil de la empresa (países, industria, tamaño). Arrancan en modo registro y se actualizan solos. La consola muestra qué datos sensibles circulan sin una regla que los cubra.
+- Permitir un valor puntual desde un falso positivo en el War Room.
+- Riesgo de datos por persona en Analytics, de 0 a 100, con su motivo principal.
+- Detectores nuevos: 12 tipos de secretos, documentos de identidad, datos financieros y de salud, ITIN, CUIT con espacios o puntos, números de contenedor ISO 6346 y contraseñas etiquetadas.
+
+**Agentes de código**
+- Con Claude Code, Codex CLI y Gemini CLI, SecureAI reemplaza los datos sensibles por tokens antes de que lleguen al modelo y los restaura en la respuesta.
+
+**Consola por rol**
+- CISO, finanzas, analista, infraestructura, cumplimiento, soporte y red team tienen cada uno un Inicio con sus tareas del día. El rol cambia la vista; los permisos siguen iguales.
+
+**Gateway**
+- Proxy nativo para Gemini CLI y los SDK de Google, con revisión de datos en imágenes, PDF y audio.
+- El tráfico directo por el gateway (SDK, apps propias, agentes de código y gateway autoalojado) pasa por Prompt Shield y por las políticas de datos.
+- Tope diario de gasto en dólares por equipo, desde Reglas de seguridad.
+- Las credenciales de los servidores MCP quedan guardadas en SecureAI, y el agente pide credenciales de nube que duran minutos.
+
+**Respuesta a incidentes**
+- Playbooks de respuesta, con sus corridas visibles en el incidente.
+- Tickets en Jira y ServiceNow configurables por tenant. La acción "notificar" usa los canales del tenant, Teams incluido.
+
+**Evidencia SMLTP**
+- Búsqueda de un recibo con cualquier identificador, línea de tiempo y exportación del paquete del caso.
+- Paquetes de recibo que se verifican sin conexión, pasaporte v2 para agentes, modelos, gateways y endpoints, y claves propias por gateway.
+
+**Integraciones**
+- Azure AI Foundry acepta API key, además de service principal.
+- Embeddings en Pinecone, Vertex AI o Bedrock propios.
+- El catálogo de sitios de IA suma Manus, Genspark, ERNIE Bot y T3 Chat.
+
+### Mejorado
+- La lista de dominios permitidos para MCP remoto arranca con los hosts oficiales de 18 proveedores.
+- La consola de protección de datos muestra nombres legibles en castellano, inglés y portugués, y los avisos nombran el tipo de dato.
+- Las reglas de datos se aplican en todos los canales, también sobre la respuesta del modelo en el chat.
+- Mejor detección de formatos latinoamericanos sin puntos y de textos largos, con menos falsos positivos en texto común.
+- La acción "Avisar" llega al navegador como aviso.
+- La búsqueda de Activity Logs es literal.
+- Add-in de Word: renueva solo la sesión de SSO.
+
+### Arreglado
+- Chat: no se pierden los mensajes escritos al terminar una respuesta, el like y el dislike quedan guardados, borrar un chat borra sus adjuntos y un envío rechazado devuelve el borrador.
+- Los adjuntos de Excel y PowerPoint se leen con su propio lector.
+- Consola de administración: la campana conserva las alertas, no aparecen avisos falsos de "sin guardar", el vencimiento de una identidad no humana se puede editar y un promedio sin datos ya no muestra 0.
+- El gateway acepta las llamadas a herramientas de Gemini en Vertex.
+
+
+### Seguridad
+Incluye mejoras de seguridad. Para consultas, escríbanos desde el [Trust Center](https://hiperai.com/trust).
+
+</Update>

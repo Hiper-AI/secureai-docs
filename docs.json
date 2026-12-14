@@ -226,6 +226,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "changelog/secureai",
+                  "changelog/agentos",
+                  "changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -454,6 +467,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -664,6 +690,19 @@
                   "zh/api/billing-modes/licenses-availability",
                   "zh/api/webhooks/overview",
                   "zh/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -880,6 +919,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1090,6 +1142,19 @@
                   "ja/api/billing-modes/licenses-availability",
                   "ja/api/webhooks/overview",
                   "ja/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
@@ -1306,6 +1371,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1519,6 +1597,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1729,6 +1820,19 @@
                   "ko/api/billing-modes/licenses-availability",
                   "ko/api/webhooks/overview",
                   "ko/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]
