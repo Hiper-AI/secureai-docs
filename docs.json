@@ -36,14 +36,17 @@
                   "security/immutable-logs",
                   "security/risk-engine",
                   "security/cloud-credentials",
-                  "security/approval-receipts"
+                  "security/approval-receipts",
+                  "security/audit-integrity",
+                  "security/public-transparency"
                 ]
               },
               {
                 "group": "AI Gateway",
                 "pages": [
                   "ai-gateway/overview",
-                  "ai-gateway/remote-endpoints"
+                  "ai-gateway/remote-endpoints",
+                  "ai-gateway/status"
                 ]
               },
               {
@@ -277,14 +280,17 @@
                   "en/security/immutable-logs",
                   "en/security/risk-engine",
                   "en/security/cloud-credentials",
-                  "en/security/approval-receipts"
+                  "en/security/approval-receipts",
+                  "en/security/audit-integrity",
+                  "en/security/public-transparency"
                 ]
               },
               {
                 "group": "AI Gateway",
                 "pages": [
                   "en/ai-gateway/overview",
-                  "en/ai-gateway/remote-endpoints"
+                  "en/ai-gateway/remote-endpoints",
+                  "en/ai-gateway/status"
                 ]
               },
               {
