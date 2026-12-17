@@ -15,9 +15,9 @@ Integration Guide: Connecting Splunk SIEM with HiperAI
 
 This guide describes the necessary steps to configure Splunk to receive security logs from HiperAI via the HTTP Event Collector (HEC).
 
-## Official app on Splunkbase
+## Recommended: the official app on Splunkbase
 
-Before you configure HEC, install the official [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) app from Splunkbase. Hiper AI publishes it, it is free, and it runs on Splunk Enterprise and Splunk Cloud, versions 9.0 to 10.6. The app adds:
+The steps in this guide set up HEC, which SecureAI uses to send events, and you always need them. On top of that, we recommend installing the official [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) app from Splunkbase, which teaches Splunk to read those events. Hiper AI publishes it, it is free, and it runs on Splunk Enterprise and Splunk Cloud, versions 9.0 to 10.6. The app adds:
 
 - Field extraction for every `secureai:*` sourcetype.
 - CIM mapping (Authentication, Alerts, Data Loss Prevention and Change data models), so Splunk Enterprise Security picks up SecureAI findings.
@@ -26,7 +26,7 @@ Before you configure HEC, install the official [HiperAI SecureAI](https://splunk
 
 To install it, go to **Apps > Find More Apps** in Splunk, search for `HiperAI SecureAI` and click **Install**. You can also download the package from [Splunkbase](https://splunkbase.splunk.com/app/10907) and upload it under **Apps > Manage Apps > Install app from file**.
 
-The app does not collect data on its own: SecureAI sends events to the HEC you configure in the next steps. The app searches the `secureai_logs` index; if you use another one, change the `secureai_index` macro under **Settings > Advanced search > Search macros**. The integration also works without the app, but events stay as raw JSON, with no CIM mapping and no dashboard.
+The app searches the `secureai_logs` index; if you use another one, change the `secureai_index` macro under **Settings > Advanced search > Search macros**. The integration also works without the app, but events stay as raw JSON, with no CIM mapping and no dashboard.
 
 ## Step 1: Create a New Index
 

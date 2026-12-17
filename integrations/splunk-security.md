@@ -13,9 +13,9 @@ Guía de integración: Conexión de Splunk SIEM con HiperAI
 
 Esta guía describe los pasos necesarios para configurar Splunk para recibir registros de seguridad de HiperAI a través del HTTP Event Collector (HEC).
 
-## App oficial en Splunkbase
+## Recomendado: la app oficial en Splunkbase
 
-Antes de configurar el HEC, instale la app oficial [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) desde Splunkbase. La publica Hiper AI, es gratuita y funciona en Splunk Enterprise y Splunk Cloud, versiones 9.0 a 10.6. La app agrega:
+Los pasos de esta guía configuran el HEC, por donde SecureAI envía los eventos, y hacen falta siempre. Además, recomendamos instalar la app oficial [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) de Splunkbase, que le enseña a Splunk a leer esos eventos. La publica Hiper AI, es gratuita y funciona en Splunk Enterprise y Splunk Cloud, versiones 9.0 a 10.6. La app agrega:
 
 - Extracción de campos para todos los tipos de fuente `secureai:*`.
 - El mapeo al CIM (modelos Authentication, Alerts, Data Loss Prevention y Change), para que Splunk Enterprise Security tome los hallazgos de SecureAI.
@@ -24,7 +24,7 @@ Antes de configurar el HEC, instale la app oficial [HiperAI SecureAI](https://sp
 
 Para instalarla, en Splunk vaya a **Apps > Buscar más apps**, busque `HiperAI SecureAI` y haga clic en **Instalar**. También puede descargar el paquete desde [Splunkbase](https://splunkbase.splunk.com/app/10907) y subirlo en **Apps > Administrar apps > Instalar app desde archivo**.
 
-La app no recibe datos por su cuenta: SecureAI envía los eventos al HEC que va a configurar en los pasos siguientes. La app busca en el índice `secureai_logs`; si usa otro, cambie el macro `secureai_index` en **Configuración > Búsqueda avanzada > Macros de búsqueda**. Sin la app la integración también funciona, pero los eventos quedan como JSON sin mapeo al CIM ni dashboard.
+La app busca en el índice `secureai_logs`; si usa otro, cambie el macro `secureai_index` en **Configuración > Búsqueda avanzada > Macros de búsqueda**. Sin la app la integración también funciona, pero los eventos quedan como JSON sin mapeo al CIM ni dashboard.
 
 ## Paso 1: crear un nuevo índice
 

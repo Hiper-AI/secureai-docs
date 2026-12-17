@@ -12,9 +12,9 @@ Integrationsleitfaden: Splunk SIEM mit HiperAI verbinden
 
 In dieser Anleitung werden die notwendigen Schritte beschrieben, um Splunk für den Empfang von Sicherheitsprotokollen von HiperAI über den HTTP Event Collector (HEC) zu konfigurieren.
 
-## Offizielle App auf Splunkbase
+## Empfohlen: die offizielle App auf Splunkbase
 
-Installieren Sie vor der HEC-Konfiguration die offizielle App [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) von Splunkbase. Hiper AI veröffentlicht sie, sie ist kostenlos und läuft auf Splunk Enterprise und Splunk Cloud, Versionen 9.0 bis 10.6. Die App bringt:
+Die Schritte dieser Anleitung richten den HEC ein, über den SecureAI die Ereignisse sendet; sie sind immer nötig. Zusätzlich empfehlen wir die offizielle App [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) von Splunkbase, die Splunk beibringt, diese Ereignisse zu lesen. Hiper AI veröffentlicht sie, sie ist kostenlos und läuft auf Splunk Enterprise und Splunk Cloud, Versionen 9.0 bis 10.6. Die App bringt:
 
 - Feldextraktion für alle Quelltypen `secureai:*`.
 - CIM-Mapping (Datenmodelle Authentication, Alerts, Data Loss Prevention und Change), damit Splunk Enterprise Security die Befunde von SecureAI übernimmt.
@@ -23,7 +23,7 @@ Installieren Sie vor der HEC-Konfiguration die offizielle App [HiperAI SecureAI]
 
 Zur Installation öffnen Sie in Splunk **Apps > Weitere Apps suchen**, suchen nach `HiperAI SecureAI` und klicken auf **Installieren**. Sie können das Paket auch von [Splunkbase](https://splunkbase.splunk.com/app/10907) herunterladen und unter **Apps > Apps verwalten > App aus Datei installieren** hochladen.
 
-Die App sammelt selbst keine Daten: SecureAI sendet die Ereignisse an den HEC, den Sie in den nächsten Schritten einrichten. Die App sucht im Index `secureai_logs`; wenn Sie einen anderen verwenden, ändern Sie das Makro `secureai_index` unter **Einstellungen > Erweiterte Suche > Suchmakros**. Die Integration funktioniert auch ohne die App, dann bleiben die Ereignisse aber reines JSON, ohne CIM-Mapping und ohne Dashboard.
+Die App sucht im Index `secureai_logs`; wenn Sie einen anderen verwenden, ändern Sie das Makro `secureai_index` unter **Einstellungen > Erweiterte Suche > Suchmakros**. Die Integration funktioniert auch ohne die App, dann bleiben die Ereignisse aber reines JSON, ohne CIM-Mapping und ohne Dashboard.
 
 ## Schritt 1: Erstellen Sie einen neuen Index
 

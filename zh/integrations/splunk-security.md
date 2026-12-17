@@ -12,9 +12,9 @@ description: "集成指南：通过 HTTP 事件收集器 (HEC) 连接 Splunk SIE
 
 本指南介绍了配置 Splunk 以通过 HTTP 事件收集器 (HEC) 从 HiperAI 接收安全日志的必要步骤。
 
-## Splunkbase 上的官方应用
+## 推荐：Splunkbase 上的官方应用
 
-配置 HEC 之前，请先从 Splunkbase 安装官方应用 [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907)。该应用由 Hiper AI 发布，免费，支持 Splunk Enterprise 和 Splunk Cloud 9.0 至 10.6 版本。应用提供：
+本指南的步骤用于配置 HEC，SecureAI 通过它发送事件，这些步骤始终必需。此外，我们建议安装 Splunkbase 上的官方应用 [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907)，让 Splunk 能够读懂这些事件。该应用由 Hiper AI 发布，免费，支持 Splunk Enterprise 和 Splunk Cloud 9.0 至 10.6 版本。应用提供：
 
 - 所有 `secureai:*` 源类型的字段提取。
 - CIM 映射（Authentication、Alerts、Data Loss Prevention 和 Change 数据模型），让 Splunk Enterprise Security 获取 SecureAI 的检测结果。
@@ -23,7 +23,7 @@ description: "集成指南：通过 HTTP 事件收集器 (HEC) 连接 Splunk SIE
 
 安装方法：在 Splunk 中进入 **应用 > 查找更多应用**，搜索 `HiperAI SecureAI` 并单击 **安装**。也可以从 [Splunkbase](https://splunkbase.splunk.com/app/10907) 下载安装包，在 **应用 > 管理应用 > 从文件安装应用** 中上传。
 
-应用本身不采集数据：SecureAI 会把事件发送到您在后续步骤中配置的 HEC。应用默认搜索 `secureai_logs` 索引；如果使用其他索引，请在 **设置 > 高级搜索 > 搜索宏** 中修改 `secureai_index` 宏。不安装应用也能完成集成，但事件将保持原始 JSON，没有 CIM 映射和仪表板。
+应用默认搜索 `secureai_logs` 索引；如果使用其他索引，请在 **设置 > 高级搜索 > 搜索宏** 中修改 `secureai_index` 宏。不安装应用也能完成集成，但事件将保持原始 JSON，没有 CIM 映射和仪表板。
 
 ## 第 1 步：创建新索引
 
