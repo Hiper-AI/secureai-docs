@@ -15,6 +15,19 @@ Integration Guide: Connecting Splunk SIEM with HiperAI
 
 This guide describes the necessary steps to configure Splunk to receive security logs from HiperAI via the HTTP Event Collector (HEC).
 
+## Official app on Splunkbase
+
+Before you configure HEC, install the official [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) app from Splunkbase. Hiper AI publishes it, it is free, and it runs on Splunk Enterprise and Splunk Cloud, versions 9.0 to 10.6. The app adds:
+
+- Field extraction for every `secureai:*` sourcetype.
+- CIM mapping (Authentication, Alerts, Data Loss Prevention and Change data models), so Splunk Enterprise Security picks up SecureAI findings.
+- The **SecureAI Overview** dashboard: security findings, DLP blocks, failed sign-ins, SMLTP gateway decisions, AI usage by user and endpoint agent activity.
+- Three example alerts, shipped disabled.
+
+To install it, go to **Apps > Find More Apps** in Splunk, search for `HiperAI SecureAI` and click **Install**. You can also download the package from [Splunkbase](https://splunkbase.splunk.com/app/10907) and upload it under **Apps > Manage Apps > Install app from file**.
+
+The app does not collect data on its own: SecureAI sends events to the HEC you configure in the next steps. The app searches the `secureai_logs` index; if you use another one, change the `secureai_index` macro under **Settings > Advanced search > Search macros**. The integration also works without the app, but events stay as raw JSON, with no CIM mapping and no dashboard.
+
 ## Step 1: Create a New Index
 
 First, we will create a dedicated space to store the application's logs.
@@ -29,7 +42,7 @@ First, we will create a dedicated space to store the application's logs.
 
 ### C. Configure the index:
 
-- **Index Name**: `secureai_events`
+- **Index Name**: `secureai_logs` (the default in the SecureAI console and in the app; the screenshots show a different name)
 - Leave all other options with their default values for a standard configuration.
 - Click **Save**.
 
@@ -94,8 +107,8 @@ The token is the secure access key that our application will use to authenticate
 ### D. Input Settings (Tab 2):
 
 - **Source Type**: Click Select. In the search field, type `_json` and select it from the list. This tells Splunk to expect data in JSON format.
-- **Allowed Indexes**: In the "Available indexes" column, find the index we created (`secureai_events`) and click it to move it to the "Selected indexes" column.
-- **Default Index**: Select `secureai_events` from the dropdown menu.
+- **Allowed Indexes**: In the "Available indexes" column, find the index we created (`secureai_logs`) and click it to move it to the "Selected indexes" column.
+- **Default Index**: Select `secureai_logs` from the dropdown menu.
 
 <div class="mac-window">
   ![Splunk Input Settings](/img/splunk%20images/8%20-%20Splunk%20Integration.png)
@@ -125,7 +138,7 @@ To complete the integration, the application needs the following three pieces of
 
 1. **HEC URL**: The address of your Splunk server and the HEC port (e.g., `http://splunk.yourcompany.com:8088/services/collector`).
 2. **The HEC Token**: The value you copied in the previous step.
-3. **The Index Name**: The name of the index you created (`secureai_events`).
+3. **The Index Name**: The name of the index you created (`secureai_logs`).
 
 <div class="mac-window">
   ![Splunk Index Information](/img/splunk%20images/11%20-%20Splunk%20Integration.png)
@@ -135,13 +148,11 @@ To complete the integration, the application needs the following three pieces of
 
 Ensure that any firewall between the application server and your Splunk server allows traffic on the HEC port (typically TCP 8088).
 
-## Step 4: Note on Data Format (Sourcetype)
+## Step 5: Note on Data Format (Sourcetype)
 
-To ensure data is correctly identified and parsed, our application sends logs in a specific structured JSON format.
+SecureAI sets the sourcetype of each event from its event type: `secureai:<event_type>`, for example `secureai:policy_violation` or `secureai:audit_log`. That value overrides the `_json` sourcetype you selected for the token, so you don't need to do anything else.
 
-**Important**: All events sent from SecureAI will have the sourcetype `secureai:json`.
-
-This value is set directly in the data payload sent by our application, so it will automatically override the default sourcetype (`_json`) you selected for the token. No further action is required, but it is important for you to know that you will find the data under the sourcetype="secureai:json" in your searches.
+To search every SecureAI event, use `sourcetype="secureai:*"`, or the `` `secureai_events` `` macro if you installed the app. Each event carries its own time in `_time` (when it happened, not when it arrived) and the index you entered in the console.
 
 ## Step 6: Verify the Integration
 
@@ -161,7 +172,7 @@ You will see a success message if the event was sent correctly or an error messa
 
 To see if the event arrived in Splunk, go to the Search & Reporting app.
 
-In the search bar, run a search for your index (e.g., `index="secureai_events"`).
+In the search bar, run a search for your index (e.g., `index="secureai_logs"`).
 
 Set the Time Range to "Last 24 hours". You should see the test log appear in the results.
 
