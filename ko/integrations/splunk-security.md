@@ -26,6 +26,10 @@ Splunkbase에서 [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) 앱
 - **SecureAI Overview** 대시보드: 보안 탐지 결과, DLP 차단, 로그인 실패, SMLTP 게이트웨이 결정, 사용자별 AI 사용량, 엔드포인트 에이전트 활동.
 - 비활성 상태로 포함된 예제 경고 3개.
 
+<div class="mac-window">
+  ![Splunkbase의 HiperAI SecureAI 앱](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
 설치하려면 Splunk에서 **앱 > 더 많은 앱 찾기**로 이동해 `HiperAI SecureAI`를 검색하고 **설치**를 클릭합니다. [Splunkbase](https://splunkbase.splunk.com/app/10907)에서 패키지를 내려받아 **앱 > 앱 관리 > 파일에서 앱 설치**로 업로드할 수도 있습니다.
 
 앱은 `secureai_logs` 인덱스를 검색합니다. 다른 인덱스를 쓰려면 **설정 > 고급 검색 > 검색 매크로**에서 `secureai_index` 매크로를 바꾸세요.

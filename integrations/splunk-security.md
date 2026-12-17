@@ -27,6 +27,10 @@ Instale la app [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) de Sp
 - El dashboard **SecureAI Overview**: hallazgos de seguridad, bloqueos de DLP, inicios de sesión fallidos, decisiones del gateway SMLTP, uso de IA por usuario y actividad del agente de endpoint.
 - Tres alertas de ejemplo, que vienen deshabilitadas.
 
+<div class="mac-window">
+  ![App HiperAI SecureAI en Splunkbase](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
 Para instalarla, en Splunk vaya a **Apps > Buscar más apps**, busque `HiperAI SecureAI` y haga clic en **Instalar**. También puede descargar el paquete desde [Splunkbase](https://splunkbase.splunk.com/app/10907) y subirlo en **Apps > Administrar apps > Instalar app desde archivo**.
 
 La app busca en el índice `secureai_logs`; si usa otro, cambie el macro `secureai_index` en **Configuración > Búsqueda avanzada > Macros de búsqueda**.

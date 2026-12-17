@@ -26,6 +26,10 @@ Installez l'app [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) depu
 - Le tableau de bord **SecureAI Overview** : alertes de sécurité, blocages DLP, échecs de connexion, décisions de la passerelle SMLTP, usage de l'IA par utilisateur et activité de l'agent de poste de travail.
 - Trois alertes d'exemple, désactivées à l'installation.
 
+<div class="mac-window">
+  ![App HiperAI SecureAI sur Splunkbase](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
 Pour l'installer, dans Splunk, allez dans **Apps > Trouver plus d'apps**, cherchez `HiperAI SecureAI` et cliquez sur **Installer**. Vous pouvez aussi télécharger le paquet depuis [Splunkbase](https://splunkbase.splunk.com/app/10907) et l'envoyer dans **Apps > Gérer les apps > Installer une app à partir d'un fichier**.
 
 L'app cherche dans l'index `secureai_logs` ; si vous en utilisez un autre, modifiez la macro `secureai_index` dans **Paramètres > Recherche avancée > Macros de recherche**.

@@ -26,6 +26,10 @@ Splunk 与 SecureAI 有两种集成方式。两种方式下，SecureAI 都会把
 - **SecureAI Overview** 仪表板：安全检测结果、DLP 拦截、登录失败、SMLTP 网关决策、按用户统计的 AI 使用情况以及端点代理活动。
 - 三条示例告警，默认禁用。
 
+<div class="mac-window">
+  ![Splunkbase 上的 HiperAI SecureAI 应用](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
 安装方法：在 Splunk 中进入 **应用 > 查找更多应用**，搜索 `HiperAI SecureAI` 并单击 **安装**。也可以从 [Splunkbase](https://splunkbase.splunk.com/app/10907) 下载安装包，在 **应用 > 管理应用 > 从文件安装应用** 中上传。
 
 应用默认搜索 `secureai_logs` 索引；如果使用其他索引，请在 **设置 > 高级搜索 > 搜索宏** 中修改 `secureai_index` 宏。

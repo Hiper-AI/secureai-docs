@@ -26,6 +26,10 @@ Splunkbase から [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) �
 - **SecureAI Overview** ダッシュボード: セキュリティの検出結果、DLP によるブロック、サインインの失敗、SMLTP ゲートウェイの判定、ユーザーごとの AI 利用、エンドポイントエージェントのアクティビティ。
 - 無効の状態で入っているサンプルアラート 3 件。
 
+<div class="mac-window">
+  ![Splunkbase の HiperAI SecureAI アプリ](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
 インストールするには、Splunk で **[App] > [他の App を検索]** を開き、`HiperAI SecureAI` を検索して **[インストール]** をクリックします。[Splunkbase](https://splunkbase.splunk.com/app/10907) からパッケージをダウンロードし、**[App] > [App の管理] > [ファイルから App をインストール]** でアップロードすることもできます。
 
 アプリは `secureai_logs` インデックスを検索します。別のインデックスを使う場合は、**[設定] > [サーチの詳細設定] > [サーチマクロ]** で `secureai_index` マクロを変更してください。
