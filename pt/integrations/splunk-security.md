@@ -13,9 +13,14 @@ Guia de Integração: Conectando Splunk SIEM com HiperAI
 
 Este guia descreve as etapas necessárias para configurar o Splunk para receber logs de segurança do HiperAI através do HTTP Event Collector (HEC).
 
-## Recomendado: o app oficial no Splunkbase
+## Escolha como integrar
 
-Os passos deste guia configuram o HEC, por onde o SecureAI envia os eventos, e são sempre necessários. Além disso, recomendamos instalar o app oficial [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) do Splunkbase, que ensina o Splunk a ler esses eventos. A Hiper AI publica o app, ele é gratuito e funciona no Splunk Enterprise e no Splunk Cloud, versões 9.0 a 10.6. O app adiciona:
+Há duas formas de integrar o Splunk com o SecureAI. Nas duas, o SecureAI envia os eventos ao HTTP Event Collector (HEC) do seu Splunk, então os passos 1 a 6 deste guia são sempre necessários. O que muda é o que o Splunk faz com esses eventos.
+
+<Tabs>
+<Tab title="Opção 1: App oficial (recomendada)">
+
+Instale o app [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) do Splunkbase. A Hiper AI publica o app, ele é gratuito e funciona no Splunk Enterprise e no Splunk Cloud, versões 9.0 a 10.6. O app adiciona:
 
 - Extração de campos para todos os tipos de origem `secureai:*`.
 - O mapeamento para o CIM (modelos Authentication, Alerts, Data Loss Prevention e Change), para que o Splunk Enterprise Security receba os achados do SecureAI.
@@ -24,7 +29,19 @@ Os passos deste guia configuram o HEC, por onde o SecureAI envia os eventos, e s
 
 Para instalar, no Splunk vá em **Apps > Encontrar mais apps**, procure `HiperAI SecureAI` e clique em **Instalar**. Você também pode baixar o pacote no [Splunkbase](https://splunkbase.splunk.com/app/10907) e enviá-lo em **Apps > Gerenciar apps > Instalar app a partir de arquivo**.
 
-O app pesquisa no índice `secureai_logs`; se você usar outro, altere a macro `secureai_index` em **Configurações > Pesquisa avançada > Macros de pesquisa**. A integração também funciona sem o app, mas os eventos ficam como JSON, sem mapeamento para o CIM e sem dashboard.
+O app pesquisa no índice `secureai_logs`; se você usar outro, altere a macro `secureai_index` em **Configurações > Pesquisa avançada > Macros de pesquisa**.
+
+Depois siga os passos 1 a 6 para configurar o HEC.
+
+</Tab>
+<Tab title="Opção 2: Só HEC">
+
+Você não instala nada no Splunk. Os eventos chegam ao índice como JSON e podem ser pesquisados com SPL, mas sem mapeamento para o CIM, sem dashboard e sem alertas de exemplo.
+
+Siga os passos 1 a 6 para configurar o HEC. Se instalar o app depois, ele lê os eventos que já estiverem no índice.
+
+</Tab>
+</Tabs>
 
 ## Etapa 1: Crie um novo índice
 

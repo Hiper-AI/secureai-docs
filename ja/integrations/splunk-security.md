@@ -12,9 +12,14 @@ description: "統合ガイド: HTTP Event Collector (HEC) を介した Splunk SI
 
 このガイドでは、HTTP Event Collector (HEC) 経由で HiperAI からセキュリティ ログを受信するように Splunk を構成するために必要な手順について説明します。
 
-## 推奨: Splunkbase の公式アプリ
+## 連携方法を選ぶ
 
-このガイドの手順では、SecureAI がイベントを送る HEC を設定します。この手順は常に必要です。そのうえで、Splunkbase の公式アプリ [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) のインストールをお勧めします。このアプリにより Splunk がそれらのイベントを読めるようになります。Hiper AI が公開している無料のアプリで、Splunk Enterprise と Splunk Cloud のバージョン 9.0 から 10.6 で動作します。アプリには次が含まれます。
+Splunk と SecureAI の連携方法は 2 つあります。どちらの場合も SecureAI はイベントを Splunk の HTTP イベントコレクター (HEC) に送るため、このガイドのステップ 1 から 6 は常に必要です。違うのは、Splunk がそのイベントをどう扱うかです。
+
+<Tabs>
+<Tab title="オプション 1: 公式アプリ (推奨)">
+
+Splunkbase から [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) アプリをインストールします。Hiper AI が公開している無料のアプリで、Splunk Enterprise と Splunk Cloud のバージョン 9.0 から 10.6 で動作します。アプリには次が含まれます。
 
 - すべての `secureai:*` ソースタイプのフィールド抽出。
 - CIM へのマッピング (Authentication、Alerts、Data Loss Prevention、Change の各データモデル)。Splunk Enterprise Security が SecureAI の検出結果を取り込めます。
@@ -23,7 +28,19 @@ description: "統合ガイド: HTTP Event Collector (HEC) を介した Splunk SI
 
 インストールするには、Splunk で **[App] > [他の App を検索]** を開き、`HiperAI SecureAI` を検索して **[インストール]** をクリックします。[Splunkbase](https://splunkbase.splunk.com/app/10907) からパッケージをダウンロードし、**[App] > [App の管理] > [ファイルから App をインストール]** でアップロードすることもできます。
 
-アプリは `secureai_logs` インデックスを検索します。別のインデックスを使う場合は、**[設定] > [サーチの詳細設定] > [サーチマクロ]** で `secureai_index` マクロを変更してください。アプリがなくても連携は動きますが、イベントは JSON のままで、CIM マッピングもダッシュボードもありません。
+アプリは `secureai_logs` インデックスを検索します。別のインデックスを使う場合は、**[設定] > [サーチの詳細設定] > [サーチマクロ]** で `secureai_index` マクロを変更してください。
+
+その後、ステップ 1 から 6 に従って HEC を設定します。
+
+</Tab>
+<Tab title="オプション 2: HEC のみ">
+
+Splunk には何もインストールしません。イベントは JSON のままインデックスに入り、SPL で検索できますが、CIM マッピング、ダッシュボード、サンプルアラートはありません。
+
+ステップ 1 から 6 に従って HEC を設定します。後でアプリをインストールすると、インデックスにあるイベントもアプリで扱えます。
+
+</Tab>
+</Tabs>
 
 ## ステップ 1: 新しいインデックスを作成する
 

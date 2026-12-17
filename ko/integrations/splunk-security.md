@@ -12,9 +12,14 @@ description: "통합 가이드: HEC(HTTP Event Collector)를 통해 Splunk SIEM�
 
 이 가이드에서는 HEC(HTTP Event Collector)를 통해 HiperAI에서 보안 로그를 수신하도록 Splunk를 구성하는 데 필요한 단계를 설명합니다.
 
-## 권장: Splunkbase의 공식 앱
+## 통합 방식 선택
 
-이 가이드의 단계는 SecureAI가 이벤트를 보내는 HEC를 구성하며, 항상 필요합니다. 여기에 더해 Splunkbase의 공식 앱 [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) 설치를 권장합니다. 이 앱이 있으면 Splunk가 그 이벤트를 읽을 수 있습니다. Hiper AI가 게시하는 무료 앱이며 Splunk Enterprise와 Splunk Cloud 9.0~10.6 버전에서 동작합니다. 앱이 제공하는 기능:
+Splunk와 SecureAI를 통합하는 방법은 두 가지입니다. 두 방법 모두 SecureAI가 Splunk의 HTTP 이벤트 수집기(HEC)로 이벤트를 보내므로, 이 가이드의 1~6단계는 항상 필요합니다. 차이는 Splunk가 그 이벤트를 어떻게 다루는지에 있습니다.
+
+<Tabs>
+<Tab title="옵션 1: 공식 앱(권장)">
+
+Splunkbase에서 [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) 앱을 설치합니다. Hiper AI가 게시하는 무료 앱이며 Splunk Enterprise와 Splunk Cloud 9.0~10.6 버전에서 동작합니다. 앱이 제공하는 기능:
 
 - 모든 `secureai:*` 소스 유형의 필드 추출.
 - CIM 매핑(Authentication, Alerts, Data Loss Prevention, Change 데이터 모델). Splunk Enterprise Security가 SecureAI 탐지 결과를 가져갑니다.
@@ -23,7 +28,19 @@ description: "통합 가이드: HEC(HTTP Event Collector)를 통해 Splunk SIEM�
 
 설치하려면 Splunk에서 **앱 > 더 많은 앱 찾기**로 이동해 `HiperAI SecureAI`를 검색하고 **설치**를 클릭합니다. [Splunkbase](https://splunkbase.splunk.com/app/10907)에서 패키지를 내려받아 **앱 > 앱 관리 > 파일에서 앱 설치**로 업로드할 수도 있습니다.
 
-앱은 `secureai_logs` 인덱스를 검색합니다. 다른 인덱스를 쓰려면 **설정 > 고급 검색 > 검색 매크로**에서 `secureai_index` 매크로를 바꾸세요. 앱 없이도 통합은 동작하지만, 이벤트가 JSON 그대로 남고 CIM 매핑과 대시보드는 없습니다.
+앱은 `secureai_logs` 인덱스를 검색합니다. 다른 인덱스를 쓰려면 **설정 > 고급 검색 > 검색 매크로**에서 `secureai_index` 매크로를 바꾸세요.
+
+그다음 1~6단계에 따라 HEC를 구성합니다.
+
+</Tab>
+<Tab title="옵션 2: HEC만">
+
+Splunk에 아무것도 설치하지 않습니다. 이벤트는 JSON 그대로 인덱스에 들어가고 SPL로 검색할 수 있지만, CIM 매핑, 대시보드, 예제 경고는 없습니다.
+
+1~6단계에 따라 HEC를 구성합니다. 나중에 앱을 설치하면 이미 인덱스에 있는 이벤트도 앱이 읽습니다.
+
+</Tab>
+</Tabs>
 
 ## 1단계: 새 인덱스 만들기
 
