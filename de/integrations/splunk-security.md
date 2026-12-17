@@ -12,6 +12,40 @@ Integrationsleitfaden: Splunk SIEM mit HiperAI verbinden
 
 In dieser Anleitung werden die notwendigen Schritte beschrieben, um Splunk für den Empfang von Sicherheitsprotokollen von HiperAI über den HTTP Event Collector (HEC) zu konfigurieren.
 
+## Integrationsart wählen
+
+Sie können Splunk auf zwei Arten mit SecureAI integrieren. In beiden Fällen sendet SecureAI die Ereignisse an den HTTP Event Collector (HEC) Ihres Splunk, daher sind die Schritte 1 bis 6 dieser Anleitung immer nötig. Der Unterschied liegt darin, was Splunk mit diesen Ereignissen macht.
+
+<Tabs>
+<Tab title="Option 1: Offizielle App (empfohlen)">
+
+Installieren Sie die App [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) von Splunkbase. Hiper AI veröffentlicht sie, sie ist kostenlos und läuft auf Splunk Enterprise und Splunk Cloud, Versionen 9.0 bis 10.6. Die App bringt:
+
+- Feldextraktion für alle Quelltypen `secureai:*`.
+- CIM-Mapping (Datenmodelle Authentication, Alerts, Data Loss Prevention und Change), damit Splunk Enterprise Security die Befunde von SecureAI übernimmt.
+- Das Dashboard **SecureAI Overview**: Sicherheitsbefunde, DLP-Blockierungen, fehlgeschlagene Anmeldungen, Entscheidungen des SMLTP-Gateways, KI-Nutzung pro Benutzer und Aktivität des Endpoint-Agenten.
+- Drei Beispielwarnungen, die deaktiviert ausgeliefert werden.
+
+<div class="mac-window">
+  ![App HiperAI SecureAI auf Splunkbase](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
+Zur Installation öffnen Sie in Splunk **Apps > Weitere Apps suchen**, suchen nach `HiperAI SecureAI` und klicken auf **Installieren**. Sie können das Paket auch von [Splunkbase](https://splunkbase.splunk.com/app/10907) herunterladen und unter **Apps > Apps verwalten > App aus Datei installieren** hochladen.
+
+Die App sucht im Index `secureai_logs`; wenn Sie einen anderen verwenden, ändern Sie das Makro `secureai_index` unter **Einstellungen > Erweiterte Suche > Suchmakros**.
+
+Folgen Sie danach den Schritten 1 bis 6, um den HEC einzurichten.
+
+</Tab>
+<Tab title="Option 2: Nur HEC">
+
+Sie installieren nichts in Splunk. Die Ereignisse landen als JSON im Index und lassen sich mit SPL durchsuchen, aber ohne CIM-Mapping, ohne Dashboard und ohne Beispielwarnungen.
+
+Folgen Sie den Schritten 1 bis 6, um den HEC einzurichten. Wenn Sie die App später installieren, liest sie auch die Ereignisse, die schon im Index liegen.
+
+</Tab>
+</Tabs>
+
 ## Schritt 1: Erstellen Sie einen neuen Index
 
 Zunächst erstellen wir einen dedizierten Bereich zum Speichern der Anwendungsprotokolle.
@@ -26,7 +60,7 @@ Zunächst erstellen wir einen dedizierten Bereich zum Speichern der Anwendungspr
 
 ### C. Konfigurieren Sie den Index:
 
-- **Indexname**: `secureai_events`
+- **Indexname**: `secureai_logs` (der Standardwert der SecureAI-Konsole und der App; die Screenshots zeigen einen anderen Namen)
 - Belassen Sie alle anderen Optionen auf ihren Standardwerten für eine Standardkonfiguration.
 - Klicken Sie auf **Speichern**.
 
@@ -91,8 +125,8 @@ Das Token ist der sichere Zugriffsschlüssel, den unsere Anwendung zur Authentif
 ### D. Eingabeeinstellungen (Registerkarte 2):
 
 - **Quellentyp**: Klicken Sie auf „Auswählen“. Geben Sie im Suchfeld `_json` ein und wählen Sie es aus der Liste aus. Dadurch wird Splunk angewiesen, Daten im JSON-Format zu erwarten.
-- **Zulässige Indizes**: Suchen Sie in der Spalte „Verfügbare Indizes“ den von uns erstellten Index (`secureai_events`) und klicken Sie darauf, um ihn in die Spalte „Ausgewählte Indizes“ zu verschieben.
-- **Standardindex**: Wählen Sie `secureai_events` aus dem Dropdown-Menü.
+- **Zulässige Indizes**: Suchen Sie in der Spalte „Verfügbare Indizes“ den von uns erstellten Index (`secureai_logs`) und klicken Sie darauf, um ihn in die Spalte „Ausgewählte Indizes“ zu verschieben.
+- **Standardindex**: Wählen Sie `secureai_logs` aus dem Dropdown-Menü.
 
 <div class="mac-window">
   ![Splunk-Eingabeeinstellungen](/img/splunk%20images/8%20-%20Splunk%20Integration.png)
@@ -122,7 +156,7 @@ Um die Integration abzuschließen, benötigt die Anwendung die folgenden drei In
 
 1. **HEC-URL**: Die Adresse Ihres Splunk-Servers und der HEC-Port (z. B. `http://splunk.yourcompany.com:8088/services/collector`).
 2. **Das HEC-Token**: Der Wert, den Sie im vorherigen Schritt kopiert haben.
-3. **Der Indexname**: Der Name des von Ihnen erstellten Index (`secureai_events`).
+3. **Der Indexname**: Der Name des von Ihnen erstellten Index (`secureai_logs`).
 
 <div class="mac-window">
   ![Splunk-Indexinformationen](/img/splunk%20images/11%20-%20Splunk%20Integration.png)
@@ -132,13 +166,11 @@ Um die Integration abzuschließen, benötigt die Anwendung die folgenden drei In
 
 Stellen Sie sicher, dass jede Firewall zwischen dem Anwendungsserver und Ihrem Splunk-Server Datenverkehr auf dem HEC-Port (normalerweise TCP 8088) zulässt.
 
-## Schritt 4: Hinweis zum Datenformat (Quellentyp)
+## Schritt 5: Hinweis zum Datenformat (Quelltyp)
 
-Um sicherzustellen, dass Daten korrekt identifiziert und analysiert werden, sendet unsere Anwendung Protokolle in einem bestimmten strukturierten JSON-Format.
+SecureAI setzt den Quelltyp jedes Ereignisses nach dessen Ereignistyp: `secureai:<ereignistyp>`, zum Beispiel `secureai:policy_violation` oder `secureai:audit_log`. Dieser Wert ersetzt den Quelltyp `_json`, den Sie für das Token gewählt haben; Sie müssen nichts weiter tun.
 
-**Wichtig**: Alle von SecureAI gesendeten Ereignisse haben den Quelltyp `secureai:json`.
-
-Dieser Wert wird direkt in der von unserer Anwendung gesendeten Datennutzlast festgelegt, sodass er automatisch den von Ihnen für das Token ausgewählten Standardquellentyp (`_json`) überschreibt. Es sind keine weiteren Maßnahmen erforderlich, aber es ist wichtig für Sie zu wissen, dass Sie die Daten bei Ihren Suchanfragen unter „sourcetype="secureai:json"“ finden.
+Um alle SecureAI-Ereignisse zu durchsuchen, verwenden Sie `sourcetype="secureai:*"` oder, mit installierter App, das Makro `` `secureai_events` ``. Jedes Ereignis bringt seine eigene Zeit in `_time` mit (wann es passiert ist, nicht wann es ankam) sowie den Index, den Sie in der Konsole eingetragen haben.
 
 ## Schritt 6: Überprüfen Sie die Integration
 
@@ -158,7 +190,7 @@ Sie erhalten eine Erfolgsmeldung, wenn das Ereignis korrekt gesendet wurde, oder
 
 Um zu sehen, ob das Ereignis in Splunk angekommen ist, gehen Sie zur Search & Reporting-App.
 
-Führen Sie in der Suchleiste eine Suche nach Ihrem Index durch (z. B. `index="secureai_events"`).
+Führen Sie in der Suchleiste eine Suche nach Ihrem Index durch (z. B. `index="secureai_logs"`).
 
 Stellen Sie den Zeitbereich auf „Letzte 24 Stunden“ ein. Das Testprotokoll sollte in den Ergebnissen angezeigt werden.
 

@@ -12,6 +12,40 @@ description: "통합 가이드: HEC(HTTP Event Collector)를 통해 Splunk SIEM�
 
 이 가이드에서는 HEC(HTTP Event Collector)를 통해 HiperAI에서 보안 로그를 수신하도록 Splunk를 구성하는 데 필요한 단계를 설명합니다.
 
+## 통합 방식 선택
+
+Splunk와 SecureAI를 통합하는 방법은 두 가지입니다. 두 방법 모두 SecureAI가 Splunk의 HTTP 이벤트 수집기(HEC)로 이벤트를 보내므로, 이 가이드의 1~6단계는 항상 필요합니다. 차이는 Splunk가 그 이벤트를 어떻게 다루는지에 있습니다.
+
+<Tabs>
+<Tab title="옵션 1: 공식 앱(권장)">
+
+Splunkbase에서 [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) 앱을 설치합니다. Hiper AI가 게시하는 무료 앱이며 Splunk Enterprise와 Splunk Cloud 9.0~10.6 버전에서 동작합니다. 앱이 제공하는 기능:
+
+- 모든 `secureai:*` 소스 유형의 필드 추출.
+- CIM 매핑(Authentication, Alerts, Data Loss Prevention, Change 데이터 모델). Splunk Enterprise Security가 SecureAI 탐지 결과를 가져갑니다.
+- **SecureAI Overview** 대시보드: 보안 탐지 결과, DLP 차단, 로그인 실패, SMLTP 게이트웨이 결정, 사용자별 AI 사용량, 엔드포인트 에이전트 활동.
+- 비활성 상태로 포함된 예제 경고 3개.
+
+<div class="mac-window">
+  ![Splunkbase의 HiperAI SecureAI 앱](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
+설치하려면 Splunk에서 **앱 > 더 많은 앱 찾기**로 이동해 `HiperAI SecureAI`를 검색하고 **설치**를 클릭합니다. [Splunkbase](https://splunkbase.splunk.com/app/10907)에서 패키지를 내려받아 **앱 > 앱 관리 > 파일에서 앱 설치**로 업로드할 수도 있습니다.
+
+앱은 `secureai_logs` 인덱스를 검색합니다. 다른 인덱스를 쓰려면 **설정 > 고급 검색 > 검색 매크로**에서 `secureai_index` 매크로를 바꾸세요.
+
+그다음 1~6단계에 따라 HEC를 구성합니다.
+
+</Tab>
+<Tab title="옵션 2: HEC만">
+
+Splunk에 아무것도 설치하지 않습니다. 이벤트는 JSON 그대로 인덱스에 들어가고 SPL로 검색할 수 있지만, CIM 매핑, 대시보드, 예제 경고는 없습니다.
+
+1~6단계에 따라 HEC를 구성합니다. 나중에 앱을 설치하면 이미 인덱스에 있는 이벤트도 앱이 읽습니다.
+
+</Tab>
+</Tabs>
+
 ## 1단계: 새 인덱스 만들기
 
 먼저, 애플리케이션의 로그를 저장할 전용 공간을 만듭니다.
@@ -26,7 +60,7 @@ description: "통합 가이드: HEC(HTTP Event Collector)를 통해 Splunk SIEM�
 
 ### C. 인덱스를 구성합니다.
 
-- **인덱스 이름**: `secureai_events`
+- **인덱스 이름**: `secureai_logs` (SecureAI 콘솔과 앱의 기본값입니다. 스크린샷에는 다른 이름이 보입니다)
 - 다른 모든 옵션은 표준 구성의 기본값으로 둡니다.
 - **저장**을 클릭합니다.
 
@@ -91,8 +125,8 @@ description: "통합 가이드: HEC(HTTP Event Collector)를 통해 Splunk SIEM�
 ### D. 입력 설정(탭 2):
 
 - **소스 유형**: 선택을 클릭합니다. 검색 필드에 `_json`를 입력하고 목록에서 선택합니다. 이는 Splunk가 JSON 형식의 데이터를 예상하도록 지시합니다.
-- **허용된 인덱스**: "사용 가능한 인덱스" 열에서 생성한 인덱스(`secureai_events`)를 찾아 클릭하여 "선택한 인덱스" 열로 이동합니다.
-- **기본 인덱스**: 드롭다운 메뉴에서 `secureai_events`를 선택합니다.
+- **허용된 인덱스**: "사용 가능한 인덱스" 열에서 생성한 인덱스(`secureai_logs`)를 찾아 클릭하여 "선택한 인덱스" 열로 이동합니다.
+- **기본 인덱스**: 드롭다운 메뉴에서 `secureai_logs`를 선택합니다.
 
 <div class="mac-window">
   ![Splunk 입력 설정](/img/splunk%20images/8%20-%20Splunk%20Integration.png)
@@ -122,7 +156,7 @@ description: "통합 가이드: HEC(HTTP Event Collector)를 통해 Splunk SIEM�
 
 1. **HEC URL**: Splunk 서버의 주소와 HEC 포트(예: `http://splunk.yourcompany.com:8088/services/collector`)입니다.
 2. **HEC 토큰**: 이전 단계에서 복사한 값입니다.
-3. **인덱스 이름**: 생성한 인덱스의 이름(`secureai_events`)입니다.
+3. **인덱스 이름**: 생성한 인덱스의 이름(`secureai_logs`)입니다.
 
 <div class="mac-window">
   ![Splunk 인덱스 정보](/img/splunk%20images/11%20-%20Splunk%20Integration.png)
@@ -132,13 +166,11 @@ description: "통합 가이드: HEC(HTTP Event Collector)를 통해 Splunk SIEM�
 
 애플리케이션 서버와 Splunk 서버 사이의 방화벽이 HEC 포트(일반적으로 TCP 8088)의 트래픽을 허용하는지 확인하십시오.
 
-## 4단계: 데이터 형식에 대한 참고 사항(Sourcetype)
+## 5단계: 데이터 형식(소스 유형)에 대한 참고 사항
 
-데이터가 올바르게 식별되고 구문 분석되었는지 확인하기 위해 우리 애플리케이션은 구조화된 특정 JSON 형식으로 로그를 보냅니다.
+SecureAI는 각 이벤트의 소스 유형을 이벤트 유형에 따라 `secureai:<이벤트_유형>`으로 설정합니다(예: `secureai:policy_violation`, `secureai:audit_log`). 이 값이 토큰에 선택한 `_json`을 덮어쓰므로 따로 할 일은 없습니다.
 
-**중요**: SecureAI에서 전송된 모든 이벤트의 소스 유형은 `secureai:json`입니다.
-
-이 값은 애플리케이션에서 전송한 데이터 페이로드에 직접 설정되므로 토큰에 대해 선택한 기본 소스 유형(`_json`)을 자동으로 재정의합니다. 추가 조치는 필요하지 않지만 검색 시 sourcetype="secureai:json" 아래에서 데이터를 찾을 수 있다는 점을 아는 것이 중요합니다.
+SecureAI의 모든 이벤트를 검색하려면 `sourcetype="secureai:*"`를 쓰거나, 앱을 설치했다면 `` `secureai_events` `` 매크로를 쓰세요. 각 이벤트의 `_time`에는 도착 시각이 아닌 발생 시각이 들어가고, 인덱스는 콘솔에 입력한 값이 됩니다.
 
 ## 6단계: 통합 확인
 
@@ -158,7 +190,7 @@ SecureAI 애플리케이션에 통합 세부정보를 입력하면 연결이 올
 
 이벤트가 Splunk에 도착했는지 확인하려면 검색 및 보고 앱으로 이동하세요.
 
-검색 창에서 색인 검색을 실행합니다(예: `index="secureai_events"`).
+검색 창에서 색인 검색을 실행합니다(예: `index="secureai_logs"`).
 
 시간 범위를 "지난 24시간"으로 설정합니다. 결과에 테스트 로그가 나타나는 것을 볼 수 있습니다.
 
