@@ -23,9 +23,9 @@ Requires a SecureAI Extension version later than 1.0.32, with unapproved-AI bloc
 | **Canva Magic** | `canva.com` |
 | **Slack AI** | `app.slack.com` |
 
-## What it does today
+## What it does
 
-The extension applies **Inspect** to all six features:
+By default, the extension applies **Inspect with DLP** to all six features:
 
 - It checks what the employee types, pastes or attaches while focus is in the AI's box. The rest of the SaaS document
   is not checked while the employee edits it.
@@ -35,9 +35,15 @@ The extension applies **Inspect** to all six features:
 - If a rule blocks, the employee sees the extension's DLP notice and the message does not go out. The rest of the SaaS
   app works as usual.
 
-The other two options already exist in the extension: **Allow** (no checks on that feature) and **Off** (refuses every
-send from the AI's box and cuts the AI's network requests, without cutting the page). The console does not let you pick
-them yet, so today every feature stays on **Inspect**.
+## How to change it
+
+Under **Inventory → Extension → Settings → AI inside SaaS**, pick a default for every feature or a different option for
+each one, and save with **Save AI inside SaaS**:
+
+- **Inspect with DLP**: what is described above.
+- **Allow**: the extension checks nothing on that feature.
+- **Turn off**: refuses every send from the AI's box and cuts the AI's network requests that the extension knows,
+  without cutting the page.
 
 ## What gets recorded
 
@@ -54,8 +60,7 @@ Gemini: they show up only when a rule acts.
   does not check it.
 - **Gemini in Gmail.** Neither the box nor the AI's request has been measured in Gmail: the check may not act.
 - **Copilot inside Word and Excel on the web** when it goes through Office's internal service (AugLoop).
-- **Slack AI** has no identified network request: once the console lets you turn it off, only the refusal in the box
-  will work.
+- **Slack AI** has no identified network request: if you turn it off, only the refusal in the box works.
 - The desktop apps of these products (Outlook, Teams, Slack, Notion). On Windows, the agent covers them only if they
   are [AI apps it recognizes](/en/agent/ai-apps); these are not.
 

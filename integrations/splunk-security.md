@@ -13,6 +13,40 @@ Guía de integración: Conexión de Splunk SIEM con HiperAI
 
 Esta guía describe los pasos necesarios para configurar Splunk para recibir registros de seguridad de HiperAI a través del HTTP Event Collector (HEC).
 
+## Elija cómo integrar
+
+Hay dos formas de integrar Splunk con SecureAI. En las dos, SecureAI envía los eventos al HTTP Event Collector (HEC) de su Splunk, así que los pasos 1 a 6 de esta guía se hacen siempre. Lo que cambia es qué hace Splunk con esos eventos.
+
+<Tabs>
+<Tab title="Opción 1: App oficial (recomendada)">
+
+Instale la app [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) de Splunkbase. La publica Hiper AI, es gratuita y funciona en Splunk Enterprise y Splunk Cloud, versiones 9.0 a 10.6. La app agrega:
+
+- Extracción de campos para todos los tipos de fuente `secureai:*`.
+- El mapeo al CIM (modelos Authentication, Alerts, Data Loss Prevention y Change), para que Splunk Enterprise Security tome los hallazgos de SecureAI.
+- El dashboard **SecureAI Overview**: hallazgos de seguridad, bloqueos de DLP, inicios de sesión fallidos, decisiones del gateway SMLTP, uso de IA por usuario y actividad del agente de endpoint.
+- Tres alertas de ejemplo, que vienen deshabilitadas.
+
+<div class="mac-window">
+  ![App HiperAI SecureAI en Splunkbase](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
+Para instalarla, en Splunk vaya a **Apps > Buscar más apps**, busque `HiperAI SecureAI` y haga clic en **Instalar**. También puede descargar el paquete desde [Splunkbase](https://splunkbase.splunk.com/app/10907) y subirlo en **Apps > Administrar apps > Instalar app desde archivo**.
+
+La app busca en el índice `secureai_logs`; si usa otro, cambie el macro `secureai_index` en **Configuración > Búsqueda avanzada > Macros de búsqueda**.
+
+Después siga los pasos 1 a 6 para configurar el HEC.
+
+</Tab>
+<Tab title="Opción 2: Solo HEC">
+
+No instala nada en Splunk. Los eventos llegan al índice como JSON y puede buscarlos con SPL, pero sin mapeo al CIM, sin dashboard y sin alertas de ejemplo.
+
+Siga los pasos 1 a 6 para configurar el HEC. Si más adelante instala la app, toma los eventos que ya estén en el índice.
+
+</Tab>
+</Tabs>
+
 ## Paso 1: crear un nuevo índice
 
 Primero, crearemos un espacio dedicado para almacenar los registros de la aplicación.
@@ -27,7 +61,7 @@ Primero, crearemos un espacio dedicado para almacenar los registros de la aplica
 
 ### C. Configurar el índice:
 
-- **Nombre del índice**: `secureai_events`
+- **Nombre del índice**: `secureai_logs` (es el que usan por defecto la consola de SecureAI y la app; las capturas muestran otro nombre)
 - Deje todas las demás opciones con sus valores predeterminados para una configuración estándar.
 - Haga clic en **Guardar**.
 
@@ -92,8 +126,8 @@ El token es la clave de acceso seguro que utilizará nuestra aplicación para au
 ### D. Configuración de entrada (pestaña 2):
 
 - **Tipo de fuente**: haga clic en Seleccionar. En el campo de búsqueda, escriba `_json` y selecciónelo de la lista. Esto le dice a Splunk que espere datos en formato JSON.
-- **Índices permitidos**: en la columna "Índices disponibles", busque el índice que creamos (`secureai_events`) y haga clic en él para moverlo a la columna "Índices seleccionados".
-- **Índice predeterminado**: seleccione `secureai_events` en el menú desplegable.
+- **Índices permitidos**: en la columna "Índices disponibles", busque el índice que creamos (`secureai_logs`) y haga clic en él para moverlo a la columna "Índices seleccionados".
+- **Índice predeterminado**: seleccione `secureai_logs` en el menú desplegable.
 
 <div class="mac-window">
   ![Configuración de entrada de Splunk](/img/splunk%20images/8%20-%20Splunk%20Integration.png)
@@ -123,7 +157,7 @@ Para completar la integración, la aplicación necesita los siguientes tres dato
 
 1. **URL HEC**: la dirección de su servidor Splunk y el puerto HEC (por ejemplo, `http://splunk.yourcompany.com:8088/services/collector`).
 2. **El token HEC**: el valor que copiaste en el paso anterior.
-3. **El nombre del índice**: El nombre del índice que creó (`secureai_events`).
+3. **El nombre del índice**: El nombre del índice que creó (`secureai_logs`).
 
 <div class="mac-window">
   ![Información del índice de Splunk](/img/splunk%20images/11%20-%20Splunk%20Integration.png)
@@ -133,13 +167,11 @@ Para completar la integración, la aplicación necesita los siguientes tres dato
 
 Asegúrese de que cualquier firewall entre el servidor de aplicaciones y su servidor Splunk permita el tráfico en el puerto HEC (normalmente TCP 8088).
 
-## Paso 4: Nota sobre el formato de datos (tipo de fuente)
+## Paso 5: Nota sobre el formato de datos (tipo de fuente)
 
-Para garantizar que los datos se identifiquen y analicen correctamente, nuestra aplicación envía registros en un formato JSON estructurado específico.
+SecureAI pone el tipo de fuente de cada evento según el tipo de evento: `secureai:<tipo_de_evento>`, por ejemplo `secureai:policy_violation` o `secureai:audit_log`. Ese valor reemplaza el `_json` que eligió para el token, así que no tiene que hacer nada más.
 
-**Importante**: Todos los eventos enviados desde SecureAI tendrán el tipo de fuente `secureai:json`.
-
-Este valor se establece directamente en la carga útil de datos enviada por nuestra aplicación, por lo que anulará automáticamente el tipo de fuente predeterminado (`_json`) que seleccionó para el token. No es necesario realizar ninguna otra acción, pero es importante que sepa que encontrará los datos en sourcetype="secureai:json" en sus búsquedas.
+Para buscar todos los eventos de SecureAI use `sourcetype="secureai:*"`, o el macro `` `secureai_events` `` si instaló la app. Cada evento llega con su propia hora en `_time` (cuándo ocurrió, no cuándo llegó) y con el índice que cargó en la consola.
 
 ## Paso 6: Verificar la integración
 
@@ -159,7 +191,7 @@ Verá un mensaje de éxito si el evento se envió correctamente o un mensaje de 
 
 Para ver si el evento llegó a Splunk, vaya a la aplicación Búsqueda e informes.
 
-En la barra de búsqueda, ejecute una búsqueda de su índice (por ejemplo, `index="secureai_events"`).
+En la barra de búsqueda, ejecute una búsqueda de su índice (por ejemplo, `index="secureai_logs"`).
 
 Establezca el Intervalo de tiempo en "Últimas 24 horas". Debería ver aparecer el registro de prueba en los resultados.
 

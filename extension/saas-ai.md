@@ -24,9 +24,9 @@ configuración de la extensión.
 | **Canva Magic** | `canva.com` |
 | **Slack AI** | `app.slack.com` |
 
-## Qué hace hoy
+## Qué hace
 
-La extensión aplica **Inspeccionar** a las seis funciones:
+Por defecto, la extensión aplica **Inspeccionar con DLP** a las seis funciones:
 
 - Revisa lo que el colaborador escribe, pega o adjunta mientras el foco está en el cuadro de la IA. El resto del
   documento del SaaS no se revisa mientras el colaborador lo edita.
@@ -36,9 +36,15 @@ La extensión aplica **Inspeccionar** a las seis funciones:
 - Si una regla bloquea, el colaborador ve el aviso de DLP de la extensión y el mensaje no sale. El resto del SaaS
   funciona igual.
 
-Las otras dos opciones ya existen en la extensión: **Permitir** (no revisa nada en esa función) y **Apagar** (rechaza
-cada envío desde el cuadro de la IA y corta las solicitudes de la IA a la red, sin cortar la página). La consola
-todavía no permite elegirlas, así que hoy todas las funciones quedan en **Inspeccionar**.
+## Cómo se cambia
+
+En **Inventario → Extensión → Configuración → IA dentro de SaaS**, elija un valor por defecto para todas las funciones o
+uno distinto para cada una, y guarde con **Guardar IA dentro de SaaS**:
+
+- **Inspeccionar con DLP**: lo descrito arriba.
+- **Permitir**: la extensión no revisa nada en esa función.
+- **Apagar**: rechaza cada envío desde el cuadro de la IA y corta las solicitudes de la IA a la red que la extensión
+  conoce, sin cortar la página.
 
 ## Qué se registra
 
@@ -56,8 +62,8 @@ solo aparecen cuando una regla actúa.
   no lo revisa.
 - **Gemini en Gmail.** Ni el cuadro ni la solicitud de la IA están medidos en Gmail: la revisión puede no actuar.
 - **Copilot dentro de Word y Excel en la web** cuando va por el servicio interno de Office (AugLoop).
-- **Slack AI** no tiene una solicitud de red identificada: cuando la consola permita apagarla, solo funcionará el
-  rechazo en el cuadro.
+- **Slack AI** no tiene una solicitud de red identificada: si la apaga, solo funciona el rechazo en el
+  cuadro.
 - Las apps de escritorio de estos productos (Outlook, Teams, Slack, Notion). En Windows, el agente las cubre solo si son
   [apps de IA que reconoce](/agent/ai-apps); estas no lo son.
 

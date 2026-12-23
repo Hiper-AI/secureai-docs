@@ -40,9 +40,11 @@ de su empresa. El agente escribe la política `AllowedDomainsForApps` de cada na
 la lista de dominios. La regla vale para toda la sesión de Google en esos navegadores, no solo para Gemini.
 
 <Note>
-Requiere una versión de SecureAI Agent posterior a la 1.3.5, en Windows. La consola todavía no muestra este campo:
-se configura por la API de políticas, en `vendorPolicies.browserAi.googleAccountDomains`.
+Requiere una versión de SecureAI Agent posterior a la 1.3.5, en Windows.
 </Note>
+
+Cargue los dominios al editar una política del agente, en **Políticas de empresa de los fabricantes → Google: solo
+cuentas de la empresa**.
 
 - Hasta 20 dominios, sin comodines ni esquema (`empresa.com`, no `*.empresa.com`).
 - SecureAI rechaza los dominios de correo públicos, como `gmail.com`.

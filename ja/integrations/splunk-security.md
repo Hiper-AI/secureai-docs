@@ -12,6 +12,40 @@ description: "統合ガイド: HTTP Event Collector (HEC) を介した Splunk SI
 
 このガイドでは、HTTP Event Collector (HEC) 経由で HiperAI からセキュリティ ログを受信するように Splunk を構成するために必要な手順について説明します。
 
+## 連携方法を選ぶ
+
+Splunk と SecureAI の連携方法は 2 つあります。どちらの場合も SecureAI はイベントを Splunk の HTTP イベントコレクター (HEC) に送るため、このガイドのステップ 1 から 6 は常に必要です。違うのは、Splunk がそのイベントをどう扱うかです。
+
+<Tabs>
+<Tab title="オプション 1: 公式アプリ (推奨)">
+
+Splunkbase から [HiperAI SecureAI](https://splunkbase.splunk.com/app/10907) アプリをインストールします。Hiper AI が公開している無料のアプリで、Splunk Enterprise と Splunk Cloud のバージョン 9.0 から 10.6 で動作します。アプリには次が含まれます。
+
+- すべての `secureai:*` ソースタイプのフィールド抽出。
+- CIM へのマッピング (Authentication、Alerts、Data Loss Prevention、Change の各データモデル)。Splunk Enterprise Security が SecureAI の検出結果を取り込めます。
+- **SecureAI Overview** ダッシュボード: セキュリティの検出結果、DLP によるブロック、サインインの失敗、SMLTP ゲートウェイの判定、ユーザーごとの AI 利用、エンドポイントエージェントのアクティビティ。
+- 無効の状態で入っているサンプルアラート 3 件。
+
+<div class="mac-window">
+  ![Splunkbase の HiperAI SecureAI アプリ](/img/splunk%20images/0%20-%20Splunkbase%20listing.png)
+</div>
+
+インストールするには、Splunk で **[App] > [他の App を検索]** を開き、`HiperAI SecureAI` を検索して **[インストール]** をクリックします。[Splunkbase](https://splunkbase.splunk.com/app/10907) からパッケージをダウンロードし、**[App] > [App の管理] > [ファイルから App をインストール]** でアップロードすることもできます。
+
+アプリは `secureai_logs` インデックスを検索します。別のインデックスを使う場合は、**[設定] > [サーチの詳細設定] > [サーチマクロ]** で `secureai_index` マクロを変更してください。
+
+その後、ステップ 1 から 6 に従って HEC を設定します。
+
+</Tab>
+<Tab title="オプション 2: HEC のみ">
+
+Splunk には何もインストールしません。イベントは JSON のままインデックスに入り、SPL で検索できますが、CIM マッピング、ダッシュボード、サンプルアラートはありません。
+
+ステップ 1 から 6 に従って HEC を設定します。後でアプリをインストールすると、インデックスにあるイベントもアプリで扱えます。
+
+</Tab>
+</Tabs>
+
 ## ステップ 1: 新しいインデックスを作成する
 
 まず、アプリケーションのログを保存する専用のスペースを作成します。
@@ -26,7 +60,7 @@ description: "統合ガイド: HTTP Event Collector (HEC) を介した Splunk SI
 
 ### C. インデックスを構成します。
 
-- **インデックス名**: `secureai_events`
+- **インデックス名**: `secureai_logs` (SecureAI コンソールとアプリの既定値です。スクリーンショットには別の名前が表示されています)
 - 他のすべてのオプションは、標準構成のデフォルト値のままにします。
 - [**保存**] をクリックします。
 
@@ -91,8 +125,8 @@ description: "統合ガイド: HTTP Event Collector (HEC) を介した Splunk SI
 ### D. 入力設定 (タブ 2):
 
 - **ソース タイプ**: [選択]をクリックします。検索フィールドに「`_json`」と入力し、リストから選択します。これにより、Splunk が JSON 形式のデータを期待するように指示されます。
-- **許可されたインデックス**: [利用可能なインデックス] 列で、作成したインデックス (`secureai_events`) を見つけてクリックし、[選択されたインデックス] 列に移動します。
-- **デフォルトのインデックス**: ドロップダウン メニューから `secureai_events` を選択します。
+- **許可されたインデックス**: [利用可能なインデックス] 列で、作成したインデックス (`secureai_logs`) を見つけてクリックし、[選択されたインデックス] 列に移動します。
+- **デフォルトのインデックス**: ドロップダウン メニューから `secureai_logs` を選択します。
 
 <div class="mac-window">
   ![Splunk入力設定](/img/splunk%20images/8%20-%20Splunk%20Integration.png)
@@ -122,7 +156,7 @@ Splunk はトークン値を表示します。すぐにコピーして安全な�
 
 1. **HEC URL**: Splunk サーバーのアドレスと HEC ポート (例: `http://splunk.yourcompany.com:8088/services/collector`)。
 2. **HEC トークン**: 前の手順でコピーした値。
-3. **インデックス名**: 作成したインデックスの名前 (`secureai_events`)。
+3. **インデックス名**: 作成したインデックスの名前 (`secureai_logs`)。
 
 <div class="mac-window">
   ![Splunk インデックス情報](/img/splunk%20images/11%20-%20Splunk%20Integration.png)
@@ -132,13 +166,11 @@ Splunk はトークン値を表示します。すぐにコピーして安全な�
 
 アプリケーションサーバーと Splunk サーバー間のファイアウォールが HEC ポート (通常は TCP 8088) 上のトラフィックを許可していることを確認してください。
 
-## ステップ 4: データ形式 (ソースタイプ) に関する注意
+## ステップ 5: データ形式 (ソースタイプ) に関する注意
 
-データが正しく識別され、解析されることを保証するために、アプリケーションは特定の構造化された JSON 形式でログを送信します。
+SecureAI は各イベントのソースタイプをイベントの種類から `secureai:<イベントの種類>` の形で設定します (例: `secureai:policy_violation`、`secureai:audit_log`)。この値はトークンで選択した `_json` を上書きするため、追加の作業は不要です。
 
-**重要**: SecureAI から送信されるすべてのイベントは、ソースタイプ `secureai:json` になります。
-
-この値はアプリケーションによって送信されるデータ ペイロードに直接設定されるため、トークンに対して選択したデフォルトのソースタイプ (`_json`) が自動的にオーバーライドされます。これ以上のアクションは必要ありませんが、検索では、sourcetype="secureai:json" の下にデータが見つかることを知っておくことが重要です。
+SecureAI のすべてのイベントを検索するには `sourcetype="secureai:*"` を使うか、アプリをインストールした場合は `` `secureai_events` `` マクロを使います。各イベントの `_time` には到着時刻ではなく発生時刻が入り、インデックスはコンソールで入力したものになります。
 
 ## ステップ 6: 統合を確認する
 
@@ -158,7 +190,7 @@ SecureAI アプリケーションに統合の詳細を入力すると、接続�
 
 イベントが Splunk に到着したかどうかを確認するには、検索とレポート アプリに移動します。
 
-検索バーで、インデックスの検索を実行します (例: `index="secureai_events"`)。
+検索バーで、インデックスの検索を実行します (例: `index="secureai_logs"`)。
 
 時間範囲を「過去 24 時間」に設定します。結果にテスト ログが表示されるはずです。
 

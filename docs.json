@@ -33,22 +33,26 @@
                   "security/smltp",
                   "threat-defense/overview",
                   "data-protection/overview",
-                  "security/immutable-logs"
+                  "security/immutable-logs",
+                  "security/risk-engine",
+                  "security/cloud-credentials",
+                  "security/approval-receipts",
+                  "security/audit-integrity",
+                  "security/public-transparency"
                 ]
               },
               {
                 "group": "AI Gateway",
                 "pages": [
                   "ai-gateway/overview",
-                  "ai-gateway/remote-endpoints"
+                  "ai-gateway/remote-endpoints",
+                  "ai-gateway/status"
                 ]
               },
               {
-                "group": "Identidad y Acceso (SSO)",
+                "group": "Usuarios y acceso",
                 "pages": [
                   "users/overview",
-                  "iam/google-workspace",
-                  "iam/microsoft-entra-id",
                   "iam/basic-auth"
                 ]
               },
@@ -59,7 +63,8 @@
                   "discovery/cloud-sensors",
                   "discovery/network-sources",
                   "discovery/nhi-inventory",
-                  "discovery/agent-registry"
+                  "discovery/agent-registry",
+                  "discovery/oauth-apps"
                 ]
               },
               {
@@ -75,7 +80,8 @@
                   "agent/egress-enforcement",
                   "agent/quarantine-and-fleet-ops",
                   "agent/transparent-proxy",
-                  "agent/alerts-and-siem"
+                  "agent/alerts-and-siem",
+                  "agent/phone-approval"
                 ]
               },
               {
@@ -91,6 +97,14 @@
           {
             "tab": "Integraciones",
             "groups": [
+              {
+                "group": "Identidad y Acceso (SSO)",
+                "pages": [
+                  "iam/google-workspace",
+                  "iam/microsoft-entra-id",
+                  "iam/microsoft-entra-id-saml"
+                ]
+              },
               {
                 "group": "Archivos y colaboración",
                 "pages": [
@@ -230,6 +244,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "changelog/secureai",
+                  "changelog/agentos",
+                  "changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -265,22 +292,26 @@
                   "en/security/smltp",
                   "en/threat-defense/overview",
                   "en/data-protection/overview",
-                  "en/security/immutable-logs"
+                  "en/security/immutable-logs",
+                  "en/security/risk-engine",
+                  "en/security/cloud-credentials",
+                  "en/security/approval-receipts",
+                  "en/security/audit-integrity",
+                  "en/security/public-transparency"
                 ]
               },
               {
                 "group": "AI Gateway",
                 "pages": [
                   "en/ai-gateway/overview",
-                  "en/ai-gateway/remote-endpoints"
+                  "en/ai-gateway/remote-endpoints",
+                  "en/ai-gateway/status"
                 ]
               },
               {
-                "group": "Identity & Access (SSO)",
+                "group": "Users & Access",
                 "pages": [
                   "en/users/overview",
-                  "en/iam/google-workspace",
-                  "en/iam/microsoft-entra-id",
                   "en/iam/basic-auth"
                 ]
               },
@@ -291,7 +322,8 @@
                   "en/discovery/cloud-sensors",
                   "en/discovery/network-sources",
                   "en/discovery/nhi-inventory",
-                  "en/discovery/agent-registry"
+                  "en/discovery/agent-registry",
+                  "en/discovery/oauth-apps"
                 ]
               },
               {
@@ -307,7 +339,8 @@
                   "en/agent/egress-enforcement",
                   "en/agent/quarantine-and-fleet-ops",
                   "en/agent/transparent-proxy",
-                  "en/agent/alerts-and-siem"
+                  "en/agent/alerts-and-siem",
+                  "en/agent/phone-approval"
                 ]
               },
               {
@@ -323,6 +356,14 @@
           {
             "tab": "Integrations",
             "groups": [
+              {
+                "group": "Identity & Access (SSO)",
+                "pages": [
+                  "en/iam/google-workspace",
+                  "en/iam/microsoft-entra-id",
+                  "en/iam/microsoft-entra-id-saml"
+                ]
+              },
               {
                 "group": "Files & Collaboration",
                 "pages": [
@@ -462,6 +503,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -507,11 +561,9 @@
                 ]
               },
               {
-                "group": "身份与访问 (SSO)",
+                "group": "用户与访问",
                 "pages": [
                   "zh/users/overview",
-                  "zh/iam/google-workspace",
-                  "zh/iam/microsoft-entra-id",
                   "zh/iam/basic-auth"
                 ]
               },
@@ -542,6 +594,13 @@
           {
             "tab": "集成",
             "groups": [
+              {
+                "group": "身份与访问 (SSO)",
+                "pages": [
+                  "zh/iam/google-workspace",
+                  "zh/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "文件与协作",
                 "pages": [
@@ -670,6 +729,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -715,11 +787,9 @@
                 ]
               },
               {
-                "group": "Identidade & Acesso (SSO)",
+                "group": "Usuários & Acesso",
                 "pages": [
                   "pt/users/overview",
-                  "pt/iam/google-workspace",
-                  "pt/iam/microsoft-entra-id",
                   "pt/iam/basic-auth"
                 ]
               },
@@ -750,6 +820,13 @@
           {
             "tab": "Integrações",
             "groups": [
+              {
+                "group": "Identidade & Acesso (SSO)",
+                "pages": [
+                  "pt/iam/google-workspace",
+                  "pt/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Arquivos e colaboração",
                 "pages": [
@@ -878,6 +955,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -923,11 +1013,9 @@
                 ]
               },
               {
-                "group": "アイデンティティ & アクセス (SSO)",
+                "group": "ユーザーとアクセス",
                 "pages": [
                   "ja/users/overview",
-                  "ja/iam/google-workspace",
-                  "ja/iam/microsoft-entra-id",
                   "ja/iam/basic-auth"
                 ]
               },
@@ -958,6 +1046,13 @@
           {
             "tab": "連携",
             "groups": [
+              {
+                "group": "アイデンティティ & アクセス (SSO)",
+                "pages": [
+                  "ja/iam/google-workspace",
+                  "ja/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "ファイルとコラボレーション",
                 "pages": [
@@ -1086,6 +1181,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1131,11 +1239,9 @@
                 ]
               },
               {
-                "group": "Identité & Accès (SSO)",
+                "group": "Utilisateurs & Accès",
                 "pages": [
                   "fr/users/overview",
-                  "fr/iam/google-workspace",
-                  "fr/iam/microsoft-entra-id",
                   "fr/iam/basic-auth"
                 ]
               },
@@ -1166,6 +1272,13 @@
           {
             "tab": "Intégrations",
             "groups": [
+              {
+                "group": "Identité & Accès (SSO)",
+                "pages": [
+                  "fr/iam/google-workspace",
+                  "fr/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Fichiers et collaboration",
                 "pages": [
@@ -1294,6 +1407,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1339,11 +1465,9 @@
                 ]
               },
               {
-                "group": "Identität & Zugriff (SSO)",
+                "group": "Benutzer & Zugriff",
                 "pages": [
                   "de/users/overview",
-                  "de/iam/google-workspace",
-                  "de/iam/microsoft-entra-id",
                   "de/iam/basic-auth"
                 ]
               },
@@ -1374,6 +1498,13 @@
           {
             "tab": "Integrationen",
             "groups": [
+              {
+                "group": "Identität & Zugriff (SSO)",
+                "pages": [
+                  "de/iam/google-workspace",
+                  "de/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "Dateien & Zusammenarbeit",
                 "pages": [
@@ -1502,6 +1633,19 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
+                ]
+              }
+            ]
           }
         ],
         "navbar": {
@@ -1547,11 +1691,9 @@
                 ]
               },
               {
-                "group": "식별 및 접근 (SSO)",
+                "group": "사용자 및 접근",
                 "pages": [
                   "ko/users/overview",
-                  "ko/iam/google-workspace",
-                  "ko/iam/microsoft-entra-id",
                   "ko/iam/basic-auth"
                 ]
               },
@@ -1582,6 +1724,13 @@
           {
             "tab": "연동",
             "groups": [
+              {
+                "group": "식별 및 접근 (SSO)",
+                "pages": [
+                  "ko/iam/google-workspace",
+                  "ko/iam/microsoft-entra-id"
+                ]
+              },
               {
                 "group": "파일 및 협업",
                 "pages": [
@@ -1707,6 +1856,19 @@
                   "ko/api/billing-modes/licenses-availability",
                   "ko/api/webhooks/overview",
                   "ko/api/webhooks/events"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "groups": [
+              {
+                "group": "Changelog",
+                "pages": [
+                  "en/changelog/secureai",
+                  "en/changelog/agentos",
+                  "en/changelog/extension"
                 ]
               }
             ]

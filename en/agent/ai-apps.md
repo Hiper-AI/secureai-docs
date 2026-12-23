@@ -40,9 +40,10 @@ writes each browser's `AllowedDomainsForApps` policy in the Windows registry wit
 the whole Google session in those browsers, not only to Gemini.
 
 <Note>
-Requires a SecureAI Agent version later than 1.3.5, on Windows. The console does not show this field yet: set it
-through the policies API, in `vendorPolicies.browserAi.googleAccountDomains`.
+Requires a SecureAI Agent version later than 1.3.5, on Windows.
 </Note>
+
+Enter the domains when you edit an agent policy, under **Vendor enterprise policies → Google: corporate accounts only**.
 
 - Up to 20 domains, without wildcards or scheme (`company.com`, not `*.company.com`).
 - SecureAI rejects public email domains such as `gmail.com`.
